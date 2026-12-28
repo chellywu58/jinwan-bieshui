@@ -113,7 +113,7 @@ function draw() {
 }
 function enter() {
   const p = st.phase, g = st.g; const s = p === 'play' ? { pudding: 'hall', sheep: 'field' }[g.id] || 'bed' : p === 'end' ? 'morning' : 'bed'; scene(s); app.style.setProperty('--bedtop', p === 'lobby' ? '16%' : '12%');
-  Sound.mood(p === 'play' ? ['pudding', 'sheep', 'alarm', 'tug'].includes(g.id) ? 'tense' : 'game' : p === 'end' ? 'end' : 'home');
+  Sound.mood(p === 'play' ? ['pudding', 'sheep', 'alarm', 'tug', 'snore', 'peek'].includes(g.id) ? 'tense' : 'game' : p === 'end' ? 'end' : 'home');
   if (p === 'play') { mode = MODES[g.id]?.() || null; Sound.play('go'); }
   if (p === 'result') { const top = Object.keys(st.res.rank).filter(id => st.res.rank[id] === 1); setTimeout(() => { if (st?.phase === 'result') top.forEach(id => { const [x, y] = mid(id); feathers(x, y, 20, 1.3, ['#ffd34e', '#fff', '#ff8fa9']); }); }, 650); Sound.play(top.includes(me.id) ? 'win' : 'go', .15); if (top.includes(me.id)) buzz([40, 50, 80]); }
   if (p === 'end') { Sound.play('win', .2); for (let i = 0; i < 7; i++) setTimeout(() => st?.phase === 'end' && feathers(Math.random() * W, H * .2, 16, 1.4, ['#ffd34e', '#fff', '#ff8fa9', '#8fd0f5']), i * 420); }
@@ -122,7 +122,7 @@ const order = () => [...st.players].sort((a, b) => b.score - a.score);
 const wait = () => { const b = P(st.boss); return b && b.on ? b.name : P(st.host)?.name || '房主'; };
 const SHOW = {
   lobby() {
-    const n = st.players.length, bots = st.players.filter(p => p.bot).length, lead = room.lead(), len = [['short', '三局'], ['full', '整晚六局'], ['pillow', '只打枕頭']];
+    const n = st.players.length, bots = st.players.filter(p => p.bot).length, lead = room.lead(), len = [['short', '三局'], ['full', '六局'], ['all', '全部玩'], ['pillow', '只打枕頭']];
     const head = room.solo ? '<h2>跟電腦玩</h2>' : `<div class="code"><strong><small>房號</small>${esc(room.code)}</strong><button type="button" class="ic" data-act="qr" aria-label="顯示 QR 碼" style="background:var(--well)">${I.qr}</button>${btn('share', I.share + '找朋友')}</div>`;
     const ctl = lead ? `<div class="step"><span>電腦玩家</span><span><button type="button" class="ic" id="botless" data-act="botless" aria-label="少一個電腦玩家" ${bots ? '' : 'disabled'}><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><output>${bots}</output><button type="button" class="ic" id="botmore" data-act="bot" aria-label="多一個電腦玩家" ${n < 10 ? '' : 'disabled'}>${I.plus}</button></span></div>${kit.seg('玩多久', len, st.len = lenPick || st.len)}${n < 2 ? '<p>再來一個人，或加個電腦玩家就能開始</p>' : btn('start', `開始，${n} 個人`, 'main', 'id="go"')}` : `<div class="min" style="min-height:120px"><h2>等${esc(wait())}按開始</h2><p class="dim">${n} 個人在床上。點別人可以丟枕頭</p></div>${says()}`;
     setPane(['lobby', n, bots, lead, wait(), room.code].join(), head + ctl);
@@ -216,6 +216,94 @@ MODES.sheep = () => {
     frame() { const g = st.g; if (g.step !== 'watch') return; const t = now() - g.t0; p.l.forEach((a, i) => { const q = (t - a.t) / 1750; if (q < 0 || q > 1) { if (J[i]) { J[i].remove(); J[i] = 0; } return; } const w = Math.min(120, W * .23) * (.86 + a.s * .22); if (J[i] === null) { const e = document.createElement('span'); e.className = 'jump' + (a.back ? ' back' : ''); e.style.setProperty('--w', w + 'px'); e.innerHTML = Art.thing[a.k]; props.append(e); J[i] = e; Sound.play(a.k === 'sheep' ? 'baa' : 'pop'); } if (!J[i]) return; const z = Math.max(0, 1 - ((q - .5) / .24) ** 2), x = (a.back ? 1 - q : q) * (W + w * 2) - w * 1.5, y = groundY() - w * .8 - z * (74 + a.h * 34) - Math.abs(Math.sin(q * 18)) * 7 * (z ? 0 : 1); J[i].style.transform = `translate(${x}px,${y}px) rotate(${z ? (a.back ? -1 : 1) * (q - .5) * 70 : 0}deg)`; }); },
   };
 };
+/* 看完再答的五個遊戲共用的框架：上面演、下面一排是玩家。畫面完全由時間算出來，重新整理也接得上 */
+const zoneOf = () => { const n = st.g.who.length, two = W / n < 56 && n > 5, s = Math.min(62, H * .135), y = H * .99 - 26, t = Math.max(6, sheetTop() - 22), w = Math.min(W, 860); return { s, y, x: (W - w) / 2, w, t, h: Math.max(60, y - s * 1.09 - (two ? s * 1.06 + 20 : 0) - (n > 5 ? 14 : 36) - t) }; };
+/* n 個東西排進區域裡，挑格子最大的排法 */
+const grid = (z, n, ratio = 1) => { let best = null; for (let c = 1; c <= n; c++) { const rows = Math.ceil(n / c), s = Math.min(z.w / c, z.h / rows / ratio); if (!best || s > best.s + .5) best = { s, c, rows }; } const { s, c, rows } = best, cw = Math.min(z.w / c, s * 1.35), ch = Math.min(z.h / rows, s * ratio * 1.2); return { s, at: i => { const r = Math.floor(i / c), k = r === rows - 1 ? n - r * c : c; return [z.x + z.w / 2 + (i % c - (k - 1) / 2) * cw, z.t + z.h / 2 + (r - (rows - 1) / 2) * ch]; } }; };
+const ob = (html, cls = '', box = props) => { const e = document.createElement('span'); e.className = 'ob ' + cls; e.innerHTML = html; box.append(e); return e; };
+const put = (e, x, y, w, more = '') => { e.style.width = w + 'px'; e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) ${more}`; }, ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+const animal = i => Art.KIDS[i][0], item = i => Engine.ITEMS[i];
+const pics = l => `<div class="pics" style="--n:${l.length > 5 ? 4 : l.length}">${l.map((h, o) => `<button type="button" class="pic" data-act="o" data-o="${o}" aria-pressed="false">${h}</button>`).join('')}</div>`;
+function quiz(id, make) {
+  MODES[id] = () => {
+    let i = -1, step = '', p = null, v = null, since = 0, picked = -1, seq = [], z = zoneOf();
+    const lay = () => { z = zoneOf(); app.classList.toggle('low', st.g.who.length > 5); line(st.g.who, z.y, z.s); v?.lay(z); };
+    const mark = () => pane.querySelectorAll('[data-o]').forEach(b => { b.disabled = picked >= 0; b.setAttribute('aria-pressed', +b.dataset.o === picked && id !== 'snore'); });
+    return {
+      lay,
+      pick(o) {
+        if (step !== 'ask' || picked >= 0) return;
+        if (id !== 'snore') { picked = o; mark(); Sound.play('ready'); buzz(12); return room.act({ g: id, o, ms: Math.round(performance.now() - since) }); }
+        seq.push(o); const k = seq.length - 1, ok = p.seq[k] === o; v.hit(o); if (ok) Sound.play('snore' + o); else { Sound.play('no'); buzz([50, 40, 50]); flash(me.id, 'ouch', 480); } if (!ok || seq.length === p.seq.length) { picked = o; mark(); if (ok) setTimeout(() => Sound.play('good'), 260); }
+        const d = $('#dots'); if (d) d.children[k].className = ok ? 'y' : 'n'; room.act({ g: id, s: seq });
+      },
+      draw(g) {
+        if (g.i !== i) { i = g.i; step = ''; picked = -1; seq = []; clearProps(); p = Engine.PLANS[id](g.seed, i); v = make(p); kids.forEach((k, x) => { setPose(x, ''); deco(x, 'bub', ''); }); lay(); }
+        const inn = g.who.includes(me.id), round = `第 ${i + 1} 輪，共 3 輪`; g.who.forEach(x => setTag(x, g.step === 'ask' && g.ready.includes(x) ? I.check : ''));
+        if (step === g.step) return; step = g.step; since = performance.now(); if (step === 'watch') { if (inn) setPane('qw' + i, `<div class="min"><h2>${v.watch}</h2><p class="dim">${round}</p></div>`); return; }
+        if (step === 'ask') { if (inn && setPane('qa' + i, `<div class="min"><h2>${v.ask}</h2>${id === 'snore' ? `<div id="dots" aria-hidden="true">${'<i></i>'.repeat(p.seq.length)}</div>` : ''}${timeBar}${pics(v.opts)}</div>`)) { total = st.until - now(); if (g.ready.includes(me.id)) { picked = 99; mark(); } } return; }
+        for (const x of g.who) { const a = g.ans[x], win = id === 'snore' ? a === p.seq.length : a === p.right; setPose(x, win ? 'joy' : ''); say(x, id === 'snore' ? `${a | 0} 個` : a === undefined ? '睡著了' : v.name(a), 4300); }
+        const n = g.got[me.id] | 0, a = g.ans[me.id], t = id === 'snore' ? n === p.seq.length ? '順序全對' : `你記對 ${n} 個，共 ${p.seq.length} 個` : n === 3 ? '你最快答對，拿 3 分' : n ? `你答對了，拿 2 分` : a === undefined ? '你來不及選' : `你選了${id === 'cups' ? ' ' : ''}${v.name(a)}`;
+        if (inn) { setPane('qt' + i, `<div class="min"><h2>${id === 'snore' ? t : v.tell}</h2><p>${id === 'snore' ? '' : t + '，'}目前 ${g.sum[me.id] | 0} 分</p><p class="dim">${round}</p></div>`); Sound.play(n ? n === 3 || id === 'snore' && n === p.seq.length ? 'win' : 'good' : 'pop'); }
+      },
+      frame() { if (v && step) v.frame(step === 'watch' ? now() - st.g.t0 : 1e9, step, performance.now() - since, z); }, leave() { app.classList.remove('low'); },
+    };
+  };
+}
+/* 布丁在哪 */
+quiz('cups', p => {
+  const pud = ob(Art.thing.pudding), L = Array.from({ length: p.n }, () => ob(Art.pillow(true) + '<b></b>', 'cup')); let j0 = -1;
+  return {
+    watch: '盯緊有布丁的枕頭', ask: '布丁在幾號底下', opts: L.map((_, i) => `<b>${i + 1}</b>`), tell: `布丁在 ${p.right + 1} 號`, name: a => `${a + 1} 號`, lay() {},
+    frame(t, step, tt, z) {
+      const gap = Math.min(z.w / p.n, 190), w = Math.min(gap * .9, z.h * .62), cy = z.t + z.h * .6, X = i => z.x + z.w / 2 + (i - (p.n - 1) / 2) * gap, pos = L.map((_, i) => i), at = L.map((_, i) => [X(i), cy]);
+      const j = Math.min(p.swaps.length, Math.floor((t - p.t0) / p.d)); for (let k = 0; k < j; k++) { const [a, b] = p.swaps[k]; [pos[a], pos[b]] = [pos[b], pos[a]]; }
+      for (let i = 0; i < p.n; i++) at[pos[i]] = [X(i), cy, 1]; if (t >= p.t0 && j < p.swaps.length) { const [a, b] = p.swaps[Math.max(0, j)], k = ease((t - p.t0 - j * p.d) / p.d), up = Math.min(z.h * .24, 18 + Math.abs(a - b) * gap * .3) * Math.sin(k * Math.PI), dx = (X(b) - X(a)) * k; at[pos[a]] = [X(a) + dx, cy - up, 0]; at[pos[b]] = [X(b) - dx, cy + up * .8, 2]; if (j !== j0) { j0 = j; Sound.play('slide'); } }
+      const lift = step === 'tell' ? ease(tt / 350) : step === 'watch' ? 1 - ease((t - 1500) / 450) : 0; L.forEach((e, i) => { const me = i === p.from, l = lift * (me || step === 'watch' ? 1 : 0), o = pos.indexOf(i) + 1; put(e, at[i][0], at[i][1] - l * w * .62, w, l ? `rotate(${-9 * l}deg)` : ''); e.style.zIndex = 5 + (at[i][2] ?? 1); const b = e.lastChild, s = step === 'watch' ? '' : String(o); if (b.textContent !== s) b.textContent = s; });
+      const show = step === 'tell' || t < 2200; pud.style.visibility = show ? '' : 'hidden'; put(pud, step === 'tell' ? X(p.right) : X(p.from), cy + w * .05, w * .56);
+    },
+  };
+});
+/* 少了什麼 */
+quiz('gone', p => {
+  const E = new Map(p.before.map(k => [k, ob(Art.thing[item(k)[0]])])), dark = document.createElement('div'); dark.className = 'dark'; props.append(dark); let off = false, g = null;
+  return {
+    watch: '記住床上的東西', ask: '少了什麼', opts: p.opts.map(k => `${Art.thing[item(k)[0]]}<span>${item(k)[1]}</span>`), tell: `少了${item(p.gone)[1]}`, name: a => item(p.opts[a])[1], lay() { g = null; },
+    frame(t, step, tt, z) {
+      const swap = t > p.show + 500, d = t > p.show && step === 'watch'; if (!g || g.swap !== swap) { g = grid(z, p.before.length); g.swap = swap; } if (d !== off) { off = d; dark.classList.toggle('on', d); Sound.play('light'); }
+      (swap ? p.after : p.before).forEach((k, i) => put(E.get(k), ...g.at(i), g.s * .8)); const e = E.get(p.gone); if (swap) { e.classList.toggle('ring', step === 'tell'); e.style.visibility = step === 'tell' ? '' : 'hidden'; put(e, ...g.at(p.before.length - 1), g.s * .8, `scale(${step === 'tell' ? ease(tt / 300) : 0})`); }
+    },
+  };
+});
+/* 窗外有誰 */
+quiz('window', p => {
+  const box = document.createElement('div'); box.className = 'glass'; box.innerHTML = '<i></i><i></i><i></i>'; props.append(box); const E = p.seq.map(() => null), a = animal(p.opts[p.right]), w0 = p.who < 0 ? '' : animal(p.who); let ans = null, zz = null;
+  return {
+    watch: '看清楚誰經過', ask: { none: '誰沒有經過', twice: '誰來了兩次', last: '最後一隻是誰', first: '第一隻是誰', after: `${w0}的下一隻是誰` }[p.ask], opts: p.opts.map(k => `${Art.kid(k)}<span>${animal(k)}</span>`), tell: { none: `${a}沒有經過`, twice: `${a}來了兩次`, last: `最後一隻是${a}`, first: `第一隻是${a}`, after: `${w0}的下一隻是${a}` }[p.ask], name: k => animal(p.opts[k]),
+    lay(z) { zz = z; const w = Math.min(z.w - 28, 620); box.style.cssText = `left:${z.x + (z.w - w) / 2}px;top:${z.t + 8}px;width:${w}px;height:${z.h - 22}px`; box.w = w; box.h = z.h - 22; },
+    frame(t, step, tt) {
+      const w = Math.min(120, box.h * .68), y = box.h - w * .6; if (step === 'watch') p.seq.forEach((k, i) => { const q = (t - 500 - i * p.gap) / p.dur; if (q < 0 || q > 1) { E[i]?.remove(); E[i] = null; return; } if (!E[i]) { E[i] = ob(Art.kid(k), '', box); Sound.play('step'); } put(E[i], -w * .6 + (p.back ? 1 - q : q) * (box.w + w * 1.2), y - Math.abs(Math.sin(t / 95 + i)) * w * .09, w, `rotate(${Math.sin(t / 95 + i) * 6}deg)`); });
+      else { E.forEach((e, i) => { e?.remove(); E[i] = null; }); if (step === 'tell') { ans ||= ob(Art.kid(p.opts[p.right]), 'yes', box); put(ans, box.w / 2, y + (1 - ease(tt / 300)) * w, w); } }
+    },
+  };
+});
+const sleeper = k => ob(`${Art.kid(k)}<i></i><b>Z</b>`, 'slp' + (k === 3 ? ' frog' : ''));
+/* 誰在裝睡 */
+quiz('peek', p => {
+  const L = p.opts.map(sleeper); let g = null;
+  return {
+    watch: '有一隻在裝睡', ask: '誰偷偷睜開眼睛', opts: p.opts.map(k => `${Art.kid(k)}<span>${animal(k)}</span>`), tell: `${animal(p.opts[p.right])}在裝睡`, name: a => animal(p.opts[a]), lay(z) { g = grid(z, p.n, 1.02); },
+    frame(t, step) { L.forEach((e, i) => { let r = 0; if (step === 'watch') for (const u of p.turns) if (u.i === i && t > u.t && t < u.t + 480) r = Math.sin((t - u.t) / 480 * Math.PI * 2) * 11; put(e, ...g.at(i), g.s * .84, r ? `rotate(${r}deg)` : ''); e.classList.toggle('up', i === p.right && (step === 'tell' || t >= p.at && t < p.at + p.d)); }); },
+  };
+});
+/* 打呼接龍 */
+quiz('snore', p => {
+  const L = p.opts.map(sleeper), till = [0, 0, 0, 0]; let g = null, was = -1;
+  return {
+    watch: '記住打呼的順序', ask: '照順序點一遍', opts: p.opts.map(k => `${Art.kid(k)}<span>${animal(k)}</span>`), lay(z) { g = grid(z, 4, 1.02); }, hit(o) { till[o] = performance.now() + 300; },
+    frame(t, step) { const k = Math.floor((t - 700) / p.step), on = step === 'watch' && k >= 0 && k < p.seq.length && (t - 700) % p.step < p.step * .74 ? p.seq[k] : -1; if (step === 'watch' && k !== was && p.seq[k] !== undefined) { was = k; Sound.play('snore' + p.seq[k]); } L.forEach((e, i) => { const h = i === on || till[i] > performance.now(); put(e, ...g.at(i), g.s * .8, h ? 'scale(1.16)' : ''); e.classList.toggle('loud', h); }); },
+  };
+});
 const gnd = () => st?.g?.id === 'sheep' && st.g.who.length > 5 && W < 620 ? .5 : .66, groundY = () => H * gnd() + 30, sheetTop = () => app.clientHeight * .12 + Math.min(80, Math.max(44, innerHeight * .08)) - stage.offsetTop;
 /* 搶棉被 */
 MODES.tug = () => {

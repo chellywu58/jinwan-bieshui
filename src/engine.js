@@ -4,13 +4,20 @@
 const Engine = (() => {
   const MAX = 10;
   const GAMES = {
-    pillow: { name: '枕頭大戰', how: ['大家同時偷偷決定，再一起出手', '點一個人，枕頭就丟過去', '躲被子擋得住枕頭，但不能連躲兩次', '大枕頭要先花一回合去拿，丟出去痛兩倍，還能打穿被子'] },
+    pillow: { name: '枕頭大戰', how: ['大家同時偷偷決定，再一起出手', '點一個人，枕頭就丟過去', '躲被子擋得住枕頭，但不能連躲兩次', '大枕頭先花一回合拿，痛兩倍、能打穿被子', '睡著的人能派蚊子，被叮的人下回合不能躲'] },
     pudding: { name: '半夜偷布丁', how: ['按住往冰箱走，放開就停', '按越久走越快', '聽到腳步聲就快停，媽媽開門時還在動，會被抓回去'] },
     sheep: { name: '數羊', how: ['羊會一隻一隻跳過去，數有幾隻', '混進來的豬和鴨不算', '跳完再選答案，最接近的贏'] },
     tug: { name: '搶棉被', how: ['分兩邊搶同一條棉被', '圈圈縮到剛好重疊時，點一下', '點得越準拉得越多，亂點會手滑'] },
     dream: { name: '同一個夢', how: ['選你覺得最多人會選的', '跟你選一樣的人越多，分數越高'] },
     alarm: { name: '關鬧鐘', how: ['鬧鐘響了才按，最快的人贏', '別的東西也會響，按錯這一輪就沒分'] },
+    cups: { name: '布丁在哪', how: ['布丁藏在其中一顆枕頭底下', '盯緊那顆，枕頭會一直換位置', '猜對 2 分，猜對又最快再加 1 分'] },
+    gone: { name: '少了什麼', how: ['記住床上有哪些東西', '關燈再開燈，會少一樣，位置也會變', '猜對 2 分，猜對又最快再加 1 分'] },
+    window: { name: '窗外有誰', how: ['動物會一隻一隻從窗外經過', '看完才知道要問什麼，全部都要記', '猜對 2 分，猜對又最快再加 1 分'] },
+    peek: { name: '誰在裝睡', how: ['大家都睡著了，但有一隻會偷偷睜開眼睛', '翻身的不算，看到了再選', '猜對 2 分，猜對又最快再加 1 分'] },
+    snore: { name: '打呼接龍', how: ['記住牠們打呼的順序', '換你照順序點一遍，點錯就停', '每記對一個得 1 分，一輪比一輪長'] },
   };
+  /* 少了什麼會用到的東西 */
+  const ITEMS = [['clock', '鬧鐘'], ['phone', '手機'], ['micro', '微波爐'], ['pudding', '布丁'], ['crown', '皇冠'], ['duck', '鴨子'], ['sheep', '綿羊'], ['pig', '小豬'], ['book', '小說'], ['sock', '襪子'], ['lamp', '檯燈'], ['milk', '牛奶'], ['slipper', '拖鞋'], ['cactus', '仙人掌'], ['brush', '牙刷'], ['umbrella', '雨傘']];
   const QUESTIONS = [
     ['睡前最後一件事', '滑手機', '上廁所', '喝水', '設鬧鐘'], ['半夜肚子餓', '泡麵', '忍住', '鹹酥雞', '翻冰箱'],
     ['看小說看到哪裡會熬夜', '快要在一起了', '兇手要揭曉了', '主角快死了', '下一本還沒出'], ['最怕半夜聽到', '蚊子聲', '有人敲門', '樓上彈珠聲', '自己的名字'],
@@ -24,7 +31,8 @@ const Engine = (() => {
     ['神祕的門打開，後面是', '另一個世界', '十年前的自己', '一整間圖書館', '廁所'], ['早餐店必點', '蛋餅', '大冰奶', '蘿蔔糕', '鐵板麵'],
     ['下雨的假日', '看小說', '睡一整天', '追劇', '硬要出門'], ['朋友說「我到了」，其實', '剛出門', '還在洗澡', '真的到了', '還在床上'],
   ];
-  const LENGTHS = { short: 3, full: 6, pillow: 1 };
+  const EYES = ['sheep', 'cups', 'gone', 'window', 'peek', 'snore'], HANDS = ['pudding', 'tug', 'dream', 'alarm']; // 靠眼力和記性的、靠手和默契的
+  const LENGTHS = { short: 3, full: 6, all: EYES.length + HANDS.length + 1, pillow: 1 };
   const PTS = [5, 3, 2, 1];
   /* 名字最寬六個中文字（英文算半個） */
   const cleanName = s => { let w = 0, o = ''; for (const c of plain(s)) { w += c.codePointAt(0) > 0x2e7f ? 2 : 1; if (w > 12) break; o += c; } return o.trim(); };
@@ -51,11 +59,41 @@ const Engine = (() => {
     const bag = ['phone', 'door', 'cat', 'micro']; for (let j = 0; j < k; j++) { fakes.push({ t, k: bag.splice(Math.floor(r() * bag.length), 1)[0] }); t += 1150 + r() * 900; }
     return { fakes, ring: t + r() * 900 };
   }
+  /* 盯著看的五個小遊戲：三輪，一輪比一輪難。同一個種子每個人看到的都一樣 */
+  const mix = (r, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, ANIMALS = [...Array(10).keys()], sub = (seed, i) => seeded(seed * 31 + i * 977);
+  const four = (r, ans, rest) => { const o = mix(r, [ans, ...mix(r, rest).slice(0, 3)]); return { opts: o, n: o.length, right: o.indexOf(ans) }; };
+  const PLANS = {
+    cups(seed, i) {
+      const r = sub(seed, i), n = [3, 4, 5][i], k = [5, 7, 9][i], d = [640, 510, 410][i], from = Math.floor(r() * n), swaps = []; let at = from;
+      for (let j = 0; j < k; j++) { const a = !j || r() < .62 ? at : Math.floor(r() * n); let b = Math.floor(r() * (n - 1)); if (b >= a) b++; swaps.push([a, b]); at = at === a ? b : at === b ? a : at; }
+      return { n, from, swaps, d, t0: 2300, end: 2300 + k * d + 350, right: at };
+    },
+    gone(seed, i) {
+      const r = sub(seed, i), n = [6, 9, 12][i], before = mix(r, ITEMS.keys()).slice(0, n), gone = before[Math.floor(r() * n)], after = mix(r, before.filter(x => x !== gone)), show = [3600, 5000, 6400][i];
+      return { before, after, gone, show, end: show + 1100, ...four(r, gone, after) };
+    },
+    window(seed, i) {
+      const r = sub(seed, i), ask = mix(seeded(seed), ['none', 'twice', 'last', 'first', 'after'])[i], n = [5, 6, 7][i], pool = mix(r, ANIMALS), seq = pool.slice(0, n), gap = [1050, 900, 780][i]; let ans, who = -1;
+      if (ask === 'none') ans = pool[n]; if (ask === 'first') ans = seq[0]; if (ask === 'last') ans = seq[n - 1];
+      if (ask === 'twice') { const j = Math.floor(r() * (n - 2)); ans = seq[j]; seq.splice(j + 2 + Math.floor(r() * (n - j - 1)), 0, ans); }
+      if (ask === 'after') { const j = Math.floor(r() * (n - 1)); who = seq[j]; ans = seq[j + 1]; }
+      return { seq, gap, dur: 1900, back: r() < .5, ask, who, end: 500 + (seq.length - 1) * gap + 1900 + 300, ...four(r, ans, [...new Set(seq)].filter(x => x !== ans && x !== who)) };
+    },
+    peek(seed, i) {
+      const r = sub(seed, i), n = [4, 6, 8][i], opts = mix(r, ANIMALS).slice(0, n), right = Math.floor(r() * n), at = 1500 + r() * 3300, d = [640, 440, 320][i], turns = [];
+      for (let j = 0; j < 3 + i * 2; j++) turns.push({ t: 700 + r() * (at + 600), i: Math.floor(r() * n) });
+      return { n, opts, right, at, d, turns, end: at + d + 700 + r() * 900 };
+    },
+    snore(seed, i) {
+      const r = sub(seed, i), len = [4, 6, 8][i], step = [680, 580, 490][i], seq = []; while (seq.length < len) { const x = Math.floor(r() * 4), l = seq.length; if (l > 1 && seq[l - 1] === x && seq[l - 2] === x) continue; seq.push(x); }
+      return { n: 4, opts: mix(seeded(seed), ANIMALS).slice(0, 4), seq, step, end: 700 + len * step + 250 };
+    },
+  };
   const BEAT0 = 1800, BEATS = 24, beatAt = i => { const k = Math.min(i, 16); return BEAT0 + k * 900 - k * (k - 1) * 9 + (i - k) * 630; };
 
   function create(opt = {}) {
     const rnd = opt.rnd || Math.random, pick = a => a[Math.floor(rnd() * a.length)], shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const st = opt.state ? JSON.parse(JSON.stringify(opt.state)) : { v: 1, epoch: 0, code: '', host: '', phase: 'lobby', len: 'full', players: [], plan: [], round: 0, until: 0, g: null, res: null, stats: {}, seq: 0, used: [] };
+    const st = opt.state ? JSON.parse(JSON.stringify(opt.state)) : { v: 1, epoch: 0, code: '', host: '', phase: 'lobby', len: 'full', players: [], plan: [], round: 0, until: 0, g: null, res: null, stats: {}, seq: 0, used: [], seen: {} }; st.seen ||= {};
     let priv = {}, dirty = true, rt = null, now = 0;
     const P = id => st.players.find(p => p.id === id), on = p => p && (p.bot || p.on), humans = () => st.players.filter(p => !p.bot);
     const mark = () => { dirty = true; st.seq++; };
@@ -76,16 +114,17 @@ const Engine = (() => {
     function online(id, yes, t) { const p = P(id); if (!p || p.bot || p.on === yes) return; p.on = yes; p.off = yes ? 0 : t; mark(); }
 
     /* ---- 流程 ---- */
-    const others = ['pudding', 'sheep', 'tug', 'dream', 'alarm'];
+    /* 眼力和手氣的輪流出；玩過比較少次的先出，連玩幾晚也不會老是同一批 */
+    const lineup = n => { const few = l => shuffle(l).sort((a, b) => (st.seen[a] || 0) - (st.seen[b] || 0)), e = Math.min(EYES.length, Math.round(n * .6)), E = few(EYES).slice(0, e), H = few(HANDS).slice(0, n - e), out = []; let eye = E.length > H.length || rnd() < .5; while (E.length || H.length) { const from = eye && E.length || !H.length ? E : H; out.push(from.shift()); eye = !eye; } return out; };
     function start(len, t) {
       now = t; if (st.phase !== 'lobby' && st.phase !== 'end') return; if (st.players.filter(on).length < 2) return;
       if (LENGTHS[len]) st.len = len; st.players = st.players.filter(on); for (const p of st.players) p.score = 0;
-      st.plan = [...shuffle(others).slice(0, LENGTHS[st.len] - 1), 'pillow']; st.round = 0; st.stats = {}; intro();
+      st.plan = [...lineup(LENGTHS[st.len] - 1), 'pillow']; st.round = 0; st.stats = {}; intro();
     }
     function intro() { st.phase = 'intro'; st.res = null; st.g = { id: st.plan[st.round], who: (st.players.filter(on).length > 1 ? st.players.filter(on) : st.players).map(p => p.id), ready: [] }; st.until = now + 14000; rt = null; priv = {}; mark(); }
     function lobby() { st.phase = 'lobby'; st.g = null; st.res = null; st.round = 0; st.plan = []; st.until = 0; for (const p of st.players) p.score = 0; mark(); }
     function play() {
-      const g = st.g; st.phase = 'play'; g.ready = []; g.seed = Math.floor(rnd() * 2 ** 31); g.t0 = now + 600; priv = { bot: {} }; rt = null; RULES[g.id].init(g); mark();
+      const g = st.g; st.phase = 'play'; st.seen[g.id] = (st.seen[g.id] || 0) + 1; g.ready = []; g.seed = Math.floor(rnd() * 2 ** 31); g.t0 = now + 600; priv = { bot: {} }; rt = null; RULES[g.id].init(g); mark();
     }
     /* groups：名次由前到後，同一組是並列 */
     function finish(groups, extra = {}) {
@@ -96,16 +135,44 @@ const Engine = (() => {
     }
     function next() { if (st.round < st.plan.length - 1) { st.round++; intro(); } else { st.phase = 'end'; st.g = null; st.until = 0; st.res = { awards: awards() }; mark(); } }
     function awards() {
-      const A = [['hit', '枕頭機關槍', n => `丟中 ${n} 次`], ['hurt', '人體抱枕', n => `被砸了 ${n} 下`], ['block', '棉被堡壘', n => `擋掉 ${n} 顆枕頭`], ['caught', '媽媽的最愛', n => `被抓到 ${n} 次`], ['beat', '節奏之神', n => `${n} 次剛剛好`], ['fool', '手比腦快', n => `按錯 ${n} 次`], ['clash', '冤家路窄', n => `枕頭相撞 ${n} 次`], ['same', '心電感應', n => `和大家想的一樣 ${n} 次`]];
+      const A = [['hit', '枕頭機關槍', n => `丟中 ${n} 次`], ['hurt', '人體抱枕', n => `被砸了 ${n} 下`], ['block', '棉被堡壘', n => `擋掉 ${n} 顆枕頭`], ['caught', '媽媽的最愛', n => `被抓到 ${n} 次`], ['beat', '節奏之神', n => `${n} 次剛剛好`], ['fool', '手比腦快', n => `按錯 ${n} 次`], ['clash', '冤家路窄', n => `枕頭相撞 ${n} 次`], ['same', '心電感應', n => `和大家想的一樣 ${n} 次`], ['eye', '半夜偵探', n => `看穿 ${n} 題`]];
       const got = new Set(), out = [];
-      for (const [k, name, say] of shuffle(A)) { let best = null, n = k === 'hit' || k === 'hurt' || k === 'beat' ? 2 : 1; for (const p of shuffle(st.players)) { const v = st.stats[p.id]?.[k] || 0; if (v > n && !got.has(p.id) || v === n && !best && !got.has(p.id)) { best = p; n = v; } } if (best) { got.add(best.id); out.push({ id: best.id, name, say: say(n) }); } if (out.length > 4) break; }
+      for (const [k, name, say] of shuffle(A)) { let best = null, n = k === 'hit' || k === 'hurt' || k === 'beat' || k === 'eye' ? 2 : 1; for (const p of shuffle(st.players)) { const v = st.stats[p.id]?.[k] || 0; if (v > n && !got.has(p.id) || v === n && !best && !got.has(p.id)) { best = p; n = v; } } if (best) { got.add(best.id); out.push({ id: best.id, name, say: say(n) }); } if (out.length > 4) break; }
       return out;
     }
     const alive = g => g.who.filter(id => g.hp[id] > 0), live = g => g.who.filter(id => on(P(id)));
     /* 電腦玩家：每個決定先抽一個思考時間，時間到才做 */
     const botDo = (key, a, b, fn) => { const x = priv.bot[key] ||= { at: now + a + rnd() * (b - a) }; if (!x.done && now >= x.at) { x.done = true; fn(); } };
 
+    /* 看完再答的共用流程：看 → 答 → 公布，三輪。答了就不能改，速度用自己手機上的時間算才公平 */
+    const quiz = id => ({
+      init(g) { g.i = -1; g.sum = Object.fromEntries(g.who.map(x => [x, 0])); this.ask(g); },
+      ask(g) { g.i++; g.step = 'watch'; g.t0 = now + 1100; g.ready = []; g.ans = g.got = g.first = null; const p = PLANS[id](g.seed, g.i); st.until = g.t0 + p.end; priv = { bot: {}, ans: {}, ms: {}, p }; mark(); },
+      act(g, x, v) {
+        const p = priv.p; if (g.step !== 'ask' || g.ready.includes(x)) return; let done = true;
+        if (id === 'snore') { if (!Array.isArray(v.s) || !v.s.length || v.s.length > p.seq.length) return; let a = 0; while (a < v.s.length && v.s[a] === p.seq[a]) a++; priv.ans[x] = a; done = a < v.s.length || a === p.seq.length; }
+        else { if (!Number.isInteger(v.o) || v.o < 0 || v.o >= p.n) return; priv.ans[x] = v.o; priv.ms[x] = Number.isFinite(v.ms) ? Math.max(150, Math.min(20000, Math.round(v.ms))) : 20000; }
+        if (done) { g.ready.push(x); priv.last = now; mark(); }
+      },
+      bot(g, x) {
+        const p = priv.p, ok = rnd() < (id === 'snore' ? [.75, .45, .2] : [.8, .62, .48])[g.i]; if (id !== 'snore') return this.act(g, x, { o: ok ? p.right : Math.floor(rnd() * p.n), ms: now - priv.at });
+        if (ok) return this.act(g, x, { s: p.seq }); const k = 1 + Math.floor(rnd() * (p.seq.length - 1)); this.act(g, x, { s: [...p.seq.slice(0, k), (p.seq[k] + 1) % 4] });
+      },
+      tick(g) {
+        const p = priv.p;
+        if (g.step === 'watch') { if (now >= st.until) { g.step = 'ask'; priv.at = now; st.until = now + (id === 'snore' ? 6000 + p.seq.length * 1000 : 10000); mark(); } return; }
+        if (g.step === 'ask') {
+          for (const x of g.who) if (P(x)?.bot) botDo(x, id === 'snore' ? 2500 : 1500, id === 'snore' ? 6500 : 5000, () => this.bot(g, x));
+          if (now < st.until && !(live(g).every(x => g.ready.includes(x)) && now - priv.last > 700)) return;
+          g.step = 'tell'; g.ans = priv.ans; g.got = {}; const hit = id === 'snore' ? [] : g.who.filter(x => priv.ans[x] === p.right).sort((a, b) => priv.ms[a] - priv.ms[b]); g.first = hit[0] || null;
+          for (const x of g.who) { const n = id === 'snore' ? priv.ans[x] || 0 : hit.includes(x) ? x === g.first ? 3 : 2 : 0; g.got[x] = n; g.sum[x] += n; if (id === 'snore' ? n === p.seq.length : n) stat(x, 'eye'); }
+          st.until = now + 4600; return mark();
+        }
+        if (now >= st.until) { if (g.i < 2) return this.ask(g); const by = {}; for (const x of g.who) (by[g.sum[x]] ||= []).push(x); finish(Object.keys(by).sort((a, b) => b - a).map(k => by[k]), { sum: g.sum }); }
+      },
+    });
     const RULES = {
+      cups: quiz('cups'), gone: quiz('gone'), window: quiz('window'), peek: quiz('peek'), snore: quiz('snore'),
       pillow: {
         init(g) { const h = g.who.length <= 4 ? 4 : 3; g.max = h; g.hp = {}; g.big = {}; g.hid = {}; g.itch = null; g.out = []; for (const id of g.who) g.hp[id] = h; g.turn = 0; this.ask(g); },
         ask(g) { g.turn++; g.step = 'pick'; g.ready = []; g.log = null; g.dawn = g.turn >= 8; st.until = now + (g.turn === 1 ? 17000 : 13000); priv = { bot: {}, act: {}, bite: {}, at: now }; mark(); },
@@ -171,7 +238,7 @@ const Engine = (() => {
         act(g, id, v) { if (g.step === 'ask' && Number.isInteger(v.n) && v.n > 0 && v.n < 40) { priv.ans[id] = v.n; priv.last = now; if (!g.ready.includes(id)) { g.ready.push(id); mark(); } } },
         tick(g) {
           if (g.step === 'watch') { if (now >= st.until) { g.step = 'ask'; st.until = now + 12000; mark(); } return; }
-          if (g.step === 'ask') { for (const id of g.who) if (P(id)?.bot) botDo(id, 1200, 5000, () => this.act(g, id, { n: Math.max(1, priv.n + pick([0, 0, 0, -1, 1, 1, -2, 2, 3])) })); if (now >= st.until || (live(g).every(id => priv.ans[id]) && now - priv.last > 1100)) { g.step = 'tell'; g.n = priv.n; g.ans = priv.ans; for (const id of g.who) if (priv.ans[id] === priv.n) stat(id, 'count'); st.until = now + 4200; mark(); } return; }
+          if (g.step === 'ask') { for (const id of g.who) if (P(id)?.bot) botDo(id, 1200, 5000, () => this.act(g, id, { n: Math.max(1, priv.n + pick([0, 0, 0, -1, 1, 1, -2, 2, 3])) })); if (now >= st.until || (live(g).every(id => priv.ans[id]) && now - priv.last > 1100)) { g.step = 'tell'; g.n = priv.n; g.ans = priv.ans; for (const id of g.who) if (priv.ans[id] === priv.n) stat(id, 'eye'); st.until = now + 4200; mark(); } return; }
           if (now >= st.until) { const by = {}; for (const id of g.who) (by[g.ans[id] ? Math.abs(g.ans[id] - g.n) : 99] ||= []).push(id); finish(Object.keys(by).sort((a, b) => a - b).map(k => by[k])); }
         },
       },
@@ -228,6 +295,6 @@ const Engine = (() => {
   }
   /* 偷布丁的速度：每毫秒走多少，按越久越快 */
   const speed = ms => (.000062 + Math.min(1, ms / 1500) * .000058);
-  return { create, GAMES, MAX, LENGTHS, QUESTIONS, puddingPlan, sheepPlan, alarmPlan, beatAt, BEATS, speed, cleanName, seeded };
+  return { create, GAMES, MAX, LENGTHS, QUESTIONS, ITEMS, PLANS, EYES, HANDS, puddingPlan, sheepPlan, alarmPlan, beatAt, BEATS, speed, cleanName, seeded };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;

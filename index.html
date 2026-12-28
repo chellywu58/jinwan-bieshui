@@ -95,7 +95,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#a92617;overscroll-beh
 #big{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:clamp(34px,10vw,60px);line-height:1.1;text-shadow:0 4px 0 var(--deep);pointer-events:none;z-index:350;opacity:0}#big.on{animation:bigin 1.5s both}@keyframes bigin{0%{opacity:0;scale:.6}14%{opacity:1;scale:1.08}22%,78%{opacity:1;scale:1}100%{opacity:0;scale:1}}
 /* 人物 */
 .kid{position:absolute;left:0;top:0;width:var(--s);border:0;background:none;padding:0;font:inherit;color:inherit;transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));transition:transform .55s cubic-bezier(.3,1.2,.5,1),opacity .4s;border-radius:40px 40px 20px 20px;cursor:default;touch-action:manipulation}.kid.can{cursor:pointer}.kid.now{transition:none}
-.fig{display:block;transform-origin:50% 90%}.fig svg{display:block;width:100%;overflow:visible}.sh{fill:rgb(120 50 20/.22)}.open{fill:#2a1420}.mo{fill:none;stroke:#5a2418;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.hurt,.happy{display:none;fill:none;stroke:#2a1420;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.bigp,.quilt{display:none}.bod{transform-box:view-box;transform-origin:60px 118px;animation:breathe 2.8s ease-in-out infinite;animation-delay:var(--d)}@keyframes breathe{50%{transform:scale(1.025,.97)}}
+.fig{display:block;transform-origin:50% 90%}.fig svg{display:block;width:100%;overflow:visible}.sh{fill:rgb(120 50 20/.22)}.open{fill:#2a1420}.mo{fill:none;stroke:#5a2418;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.hurt,.happy{display:none;fill:none;stroke:#2a1420;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.bigp,.quilt,.lids{display:none}.kid.zz .lids,.slp:not(.up) .lids{display:block}.slp:not(.up) .open{display:none}.bod{transform-box:view-box;transform-origin:60px 118px;animation:breathe 2.8s ease-in-out infinite;animation-delay:var(--d)}@keyframes breathe{50%{transform:scale(1.025,.97)}}
 .open{animation:blink 4.6s infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 .mask{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .kid.load .bigp{display:block;animation:bob 1.1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}.kid.load .al{transform:translate(8px,-34px) rotate(150deg);transform-box:fill-box;transform-origin:center}.kid.load .ar{transform:translate(-8px,-34px) rotate(-150deg);transform-box:fill-box;transform-origin:center}
@@ -122,7 +122,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#a92617;overscroll-beh
 .k-btn{border-radius:99px!important;font-weight:400!important;font-size:17px;min-height:48px!important;white-space:nowrap}.k-btn.main{font-size:19px;min-height:54px!important}.k-btn svg{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.k-btn[aria-pressed=true]{background:var(--sheet);color:var(--on)}.k-btn:disabled{opacity:.55!important}
 .row{display:flex;gap:10px;align-items:center;justify-content:center}.row>*{flex:1}.row>.fit{flex:none}
 #nm,#cd{font:inherit;font-size:18px;width:100%;box-sizing:border-box;height:50px;border:0;border-radius:99px;padding:0 20px;background:var(--well);color:var(--ink);text-align:center;outline:0}#nm::placeholder,#cd::placeholder{color:var(--dim);opacity:1}#nm:focus,#cd:focus{box-shadow:0 0 0 3px #ffd34e}#cd{letter-spacing:.3em;text-transform:uppercase}
-.faces{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:6px 16px 2px;scroll-snap-type:x proximity}.faces::-webkit-scrollbar{display:none}.faces button{flex:none;width:62px;border:0;padding:0 0 4px;background:none;opacity:.62;scale:.86;transition:scale .25s var(--ease),opacity .2s;cursor:pointer;scroll-snap-align:center;border-radius:20px;font:inherit}.faces [aria-checked=true]{opacity:1;scale:1.08}.faces button:focus-visible{outline:3px solid #ffd34e}.faces svg{display:block;width:100%;overflow:visible;pointer-events:none}.faces .bod,.faces .open{animation:none}@media(min-width:660px){.faces{justify-content:center}}
+.faces{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:6px 16px 2px;scroll-snap-type:x proximity}.faces::-webkit-scrollbar{display:none}.faces button{flex:none;width:62px;border:0;padding:0 0 4px;background:none;opacity:.62;scale:.86;transition:scale .25s var(--ease),opacity .2s;cursor:pointer;scroll-snap-align:center;border-radius:20px;font:inherit}.faces [aria-checked=true]{opacity:1;scale:1.08}.faces button:focus-visible{outline:3px solid #ffd34e}.faces svg{display:block;width:100%;overflow:visible;pointer-events:none}.faces .bod,.faces .open{animation:none}@media(min-width:660px){.faces{justify-content:safe center}}
 .code{display:flex;align-items:center;gap:10px}.code strong{flex:1;font-weight:400;font-size:44px;line-height:1;letter-spacing:.1em}.code small{display:block;font-size:14px;color:var(--dim);letter-spacing:0;line-height:1.5}
 .pill{font:inherit;font-size:15px;color:var(--ink);background:var(--well);border:0;border-radius:99px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}.pill:active{scale:.95}.says{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .step{display:flex;align-items:center;justify-content:space-between;gap:10px}.step span{display:flex;align-items:center;gap:6px}.step output{min-width:28px;text-align:center;font-size:20px}.step .ic{background:var(--well)}.step .ic:disabled{opacity:.4}
@@ -148,6 +148,16 @@ html,body{height:100%;margin:0;overflow:hidden;background:#a92617;overscroll-beh
 .low .bub{bottom:66%;padding:1px 7px;font-size:13px}.low .bub::after{display:none}
 @media(min-width:640px){.faces button{width:54px}.home #logo{font-size:92px}.home .window svg{width:58px;top:5%}}@media(max-height:480px){.home .window{height:43%;left:calc((100% - min(46%,420px))/2);width:min(44%,360px)}.home .window svg{width:44px;left:77%;top:56%}.home .bed{top:54%!important}.home #logo{top:0;font-size:46px}.home #logo small{margin-top:4px}}
 .tag{box-sizing:border-box}.tag b{min-width:0}.nt:not(.me) .tag{display:none}.nt.me{z-index:99!important}[data-scene=field] .tag,.low .tag{padding:1px 6px;font-size:13px}
+/* 看完再答的關卡 */
+.ob{position:absolute;left:0;top:0;display:block}.ob>svg{display:block;width:100%;overflow:visible}.ob svg .open{animation:none}
+.cup{filter:drop-shadow(0 5px 0 rgb(74 14 26/.16))}.cup b{position:absolute;left:50%;top:50%;translate:-50% -50%;font-weight:400;font-size:22px;line-height:32px;min-width:32px;text-align:center;border-radius:50%;background:var(--deep);color:var(--sheet)}.cup b:empty{display:none}
+.ring::before{content:'';position:absolute;inset:-6%;border-radius:50%;background:#ffd34e;z-index:-1;opacity:.75}
+.dark{position:absolute;inset:-120px 0 0;background:#1a0710;opacity:0;transition:opacity .22s;z-index:20}.dark.on{opacity:.97}
+.glass{position:absolute;box-sizing:border-box;border-radius:28px 28px 12px 12px;background:radial-gradient(circle at 74% 24%,var(--sheet) 0 22px,rgb(255 242 220/.16) 23px 40px,transparent 41px),linear-gradient(#1a2670,#4a5fd6);overflow:hidden;outline:8px solid var(--sheet);box-shadow:0 14px 0 6px var(--sheet2)}.glass::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:#ff7f86;border-radius:50% 50% 0 0/40% 40% 0 0;z-index:-1}.glass{isolation:isolate}.glass i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--sheet);left:16%;top:22%;z-index:-1}.glass i:nth-child(2){left:52%;top:13%}.glass i:nth-child(3){left:36%;top:34%}.glass .yes .open{display:none}.glass .yes .happy{display:block}
+.slp .mask{transform:translateY(23px) scale(1.06);transform-box:view-box;transform-origin:center}.slp.up:not(.frog) .mask{transform:none}.slp>i{position:absolute;left:-3%;right:-3%;top:62%;height:36%;border-radius:18px 18px 12px 12px;background:repeating-linear-gradient(90deg,#2f4ed8 0 14px,#4a68ec 14px 28px);box-shadow:inset 0 5px 0 #8fa4ff}.slp>b{position:absolute;right:-2%;top:-8%;font-weight:400;font-size:26px;line-height:1;color:var(--blue);opacity:0}.slp.loud{z-index:9}.slp.loud>b{opacity:1;font-size:38px;color:#c02a14}.slp.loud>i{background:#ffd34e;box-shadow:inset 0 5px 0 #fff2a8}
+.pics{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}.pic{font:inherit;font-size:15px;line-height:1.3;color:var(--ink);background:var(--well);border:0;border-radius:20px;padding:7px 2px 6px;min-height:62px;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:2px;touch-action:manipulation}.pic svg{display:block;height:46px;max-width:90%}.pic .open,.pic .bod{animation:none}.pic b{font-weight:400;font-size:28px}.pic:active:enabled{scale:.95}.pic[aria-pressed=true]{background:var(--sheet);color:var(--on)}.pic:disabled:not([aria-pressed=true]){opacity:.5}.pic:focus-visible{outline:3px solid #ffd34e;outline-offset:2px}
+#dots{display:flex;gap:9px;justify-content:center}#dots i{width:13px;height:13px;border-radius:50%;background:var(--well)}#dots .y{background:#ffd34e}#dots .n{background:#ff8f7d}
+.k-seg span{padding:0 4px!important}@media(max-width:380px){.k-seg span{font-size:16px!important}}
 </style>
 </head>
 <body data-skin="party">
@@ -208,13 +218,20 @@ return{esc,busy,seg,pace,calendar,search,confirm,form,toast}})();
 const Engine = (() => {
   const MAX = 10;
   const GAMES = {
-    pillow: { name: '枕頭大戰', how: ['大家同時偷偷決定，再一起出手', '點一個人，枕頭就丟過去', '躲被子擋得住枕頭，但不能連躲兩次', '大枕頭要先花一回合去拿，丟出去痛兩倍，還能打穿被子'] },
+    pillow: { name: '枕頭大戰', how: ['大家同時偷偷決定，再一起出手', '點一個人，枕頭就丟過去', '躲被子擋得住枕頭，但不能連躲兩次', '大枕頭先花一回合拿，痛兩倍、能打穿被子', '睡著的人能派蚊子，被叮的人下回合不能躲'] },
     pudding: { name: '半夜偷布丁', how: ['按住往冰箱走，放開就停', '按越久走越快', '聽到腳步聲就快停，媽媽開門時還在動，會被抓回去'] },
     sheep: { name: '數羊', how: ['羊會一隻一隻跳過去，數有幾隻', '混進來的豬和鴨不算', '跳完再選答案，最接近的贏'] },
     tug: { name: '搶棉被', how: ['分兩邊搶同一條棉被', '圈圈縮到剛好重疊時，點一下', '點得越準拉得越多，亂點會手滑'] },
     dream: { name: '同一個夢', how: ['選你覺得最多人會選的', '跟你選一樣的人越多，分數越高'] },
     alarm: { name: '關鬧鐘', how: ['鬧鐘響了才按，最快的人贏', '別的東西也會響，按錯這一輪就沒分'] },
+    cups: { name: '布丁在哪', how: ['布丁藏在其中一顆枕頭底下', '盯緊那顆，枕頭會一直換位置', '猜對 2 分，猜對又最快再加 1 分'] },
+    gone: { name: '少了什麼', how: ['記住床上有哪些東西', '關燈再開燈，會少一樣，位置也會變', '猜對 2 分，猜對又最快再加 1 分'] },
+    window: { name: '窗外有誰', how: ['動物會一隻一隻從窗外經過', '看完才知道要問什麼，全部都要記', '猜對 2 分，猜對又最快再加 1 分'] },
+    peek: { name: '誰在裝睡', how: ['大家都睡著了，但有一隻會偷偷睜開眼睛', '翻身的不算，看到了再選', '猜對 2 分，猜對又最快再加 1 分'] },
+    snore: { name: '打呼接龍', how: ['記住牠們打呼的順序', '換你照順序點一遍，點錯就停', '每記對一個得 1 分，一輪比一輪長'] },
   };
+  /* 少了什麼會用到的東西 */
+  const ITEMS = [['clock', '鬧鐘'], ['phone', '手機'], ['micro', '微波爐'], ['pudding', '布丁'], ['crown', '皇冠'], ['duck', '鴨子'], ['sheep', '綿羊'], ['pig', '小豬'], ['book', '小說'], ['sock', '襪子'], ['lamp', '檯燈'], ['milk', '牛奶'], ['slipper', '拖鞋'], ['cactus', '仙人掌'], ['brush', '牙刷'], ['umbrella', '雨傘']];
   const QUESTIONS = [
     ['睡前最後一件事', '滑手機', '上廁所', '喝水', '設鬧鐘'], ['半夜肚子餓', '泡麵', '忍住', '鹹酥雞', '翻冰箱'],
     ['看小說看到哪裡會熬夜', '快要在一起了', '兇手要揭曉了', '主角快死了', '下一本還沒出'], ['最怕半夜聽到', '蚊子聲', '有人敲門', '樓上彈珠聲', '自己的名字'],
@@ -228,7 +245,8 @@ const Engine = (() => {
     ['神祕的門打開，後面是', '另一個世界', '十年前的自己', '一整間圖書館', '廁所'], ['早餐店必點', '蛋餅', '大冰奶', '蘿蔔糕', '鐵板麵'],
     ['下雨的假日', '看小說', '睡一整天', '追劇', '硬要出門'], ['朋友說「我到了」，其實', '剛出門', '還在洗澡', '真的到了', '還在床上'],
   ];
-  const LENGTHS = { short: 3, full: 6, pillow: 1 };
+  const EYES = ['sheep', 'cups', 'gone', 'window', 'peek', 'snore'], HANDS = ['pudding', 'tug', 'dream', 'alarm']; // 靠眼力和記性的、靠手和默契的
+  const LENGTHS = { short: 3, full: 6, all: EYES.length + HANDS.length + 1, pillow: 1 };
   const PTS = [5, 3, 2, 1];
   /* 名字最寬六個中文字（英文算半個） */
   const cleanName = s => { let w = 0, o = ''; for (const c of plain(s)) { w += c.codePointAt(0) > 0x2e7f ? 2 : 1; if (w > 12) break; o += c; } return o.trim(); };
@@ -255,11 +273,41 @@ const Engine = (() => {
     const bag = ['phone', 'door', 'cat', 'micro']; for (let j = 0; j < k; j++) { fakes.push({ t, k: bag.splice(Math.floor(r() * bag.length), 1)[0] }); t += 1150 + r() * 900; }
     return { fakes, ring: t + r() * 900 };
   }
+  /* 盯著看的五個小遊戲：三輪，一輪比一輪難。同一個種子每個人看到的都一樣 */
+  const mix = (r, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, ANIMALS = [...Array(10).keys()], sub = (seed, i) => seeded(seed * 31 + i * 977);
+  const four = (r, ans, rest) => { const o = mix(r, [ans, ...mix(r, rest).slice(0, 3)]); return { opts: o, n: o.length, right: o.indexOf(ans) }; };
+  const PLANS = {
+    cups(seed, i) {
+      const r = sub(seed, i), n = [3, 4, 5][i], k = [5, 7, 9][i], d = [640, 510, 410][i], from = Math.floor(r() * n), swaps = []; let at = from;
+      for (let j = 0; j < k; j++) { const a = !j || r() < .62 ? at : Math.floor(r() * n); let b = Math.floor(r() * (n - 1)); if (b >= a) b++; swaps.push([a, b]); at = at === a ? b : at === b ? a : at; }
+      return { n, from, swaps, d, t0: 2300, end: 2300 + k * d + 350, right: at };
+    },
+    gone(seed, i) {
+      const r = sub(seed, i), n = [6, 9, 12][i], before = mix(r, ITEMS.keys()).slice(0, n), gone = before[Math.floor(r() * n)], after = mix(r, before.filter(x => x !== gone)), show = [3600, 5000, 6400][i];
+      return { before, after, gone, show, end: show + 1100, ...four(r, gone, after) };
+    },
+    window(seed, i) {
+      const r = sub(seed, i), ask = mix(seeded(seed), ['none', 'twice', 'last', 'first', 'after'])[i], n = [5, 6, 7][i], pool = mix(r, ANIMALS), seq = pool.slice(0, n), gap = [1050, 900, 780][i]; let ans, who = -1;
+      if (ask === 'none') ans = pool[n]; if (ask === 'first') ans = seq[0]; if (ask === 'last') ans = seq[n - 1];
+      if (ask === 'twice') { const j = Math.floor(r() * (n - 2)); ans = seq[j]; seq.splice(j + 2 + Math.floor(r() * (n - j - 1)), 0, ans); }
+      if (ask === 'after') { const j = Math.floor(r() * (n - 1)); who = seq[j]; ans = seq[j + 1]; }
+      return { seq, gap, dur: 1900, back: r() < .5, ask, who, end: 500 + (seq.length - 1) * gap + 1900 + 300, ...four(r, ans, [...new Set(seq)].filter(x => x !== ans && x !== who)) };
+    },
+    peek(seed, i) {
+      const r = sub(seed, i), n = [4, 6, 8][i], opts = mix(r, ANIMALS).slice(0, n), right = Math.floor(r() * n), at = 1500 + r() * 3300, d = [640, 440, 320][i], turns = [];
+      for (let j = 0; j < 3 + i * 2; j++) turns.push({ t: 700 + r() * (at + 600), i: Math.floor(r() * n) });
+      return { n, opts, right, at, d, turns, end: at + d + 700 + r() * 900 };
+    },
+    snore(seed, i) {
+      const r = sub(seed, i), len = [4, 6, 8][i], step = [680, 580, 490][i], seq = []; while (seq.length < len) { const x = Math.floor(r() * 4), l = seq.length; if (l > 1 && seq[l - 1] === x && seq[l - 2] === x) continue; seq.push(x); }
+      return { n: 4, opts: mix(seeded(seed), ANIMALS).slice(0, 4), seq, step, end: 700 + len * step + 250 };
+    },
+  };
   const BEAT0 = 1800, BEATS = 24, beatAt = i => { const k = Math.min(i, 16); return BEAT0 + k * 900 - k * (k - 1) * 9 + (i - k) * 630; };
 
   function create(opt = {}) {
     const rnd = opt.rnd || Math.random, pick = a => a[Math.floor(rnd() * a.length)], shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const st = opt.state ? JSON.parse(JSON.stringify(opt.state)) : { v: 1, epoch: 0, code: '', host: '', phase: 'lobby', len: 'full', players: [], plan: [], round: 0, until: 0, g: null, res: null, stats: {}, seq: 0, used: [] };
+    const st = opt.state ? JSON.parse(JSON.stringify(opt.state)) : { v: 1, epoch: 0, code: '', host: '', phase: 'lobby', len: 'full', players: [], plan: [], round: 0, until: 0, g: null, res: null, stats: {}, seq: 0, used: [], seen: {} }; st.seen ||= {};
     let priv = {}, dirty = true, rt = null, now = 0;
     const P = id => st.players.find(p => p.id === id), on = p => p && (p.bot || p.on), humans = () => st.players.filter(p => !p.bot);
     const mark = () => { dirty = true; st.seq++; };
@@ -280,16 +328,17 @@ const Engine = (() => {
     function online(id, yes, t) { const p = P(id); if (!p || p.bot || p.on === yes) return; p.on = yes; p.off = yes ? 0 : t; mark(); }
 
     /* ---- 流程 ---- */
-    const others = ['pudding', 'sheep', 'tug', 'dream', 'alarm'];
+    /* 眼力和手氣的輪流出；玩過比較少次的先出，連玩幾晚也不會老是同一批 */
+    const lineup = n => { const few = l => shuffle(l).sort((a, b) => (st.seen[a] || 0) - (st.seen[b] || 0)), e = Math.min(EYES.length, Math.round(n * .6)), E = few(EYES).slice(0, e), H = few(HANDS).slice(0, n - e), out = []; let eye = E.length > H.length || rnd() < .5; while (E.length || H.length) { const from = eye && E.length || !H.length ? E : H; out.push(from.shift()); eye = !eye; } return out; };
     function start(len, t) {
       now = t; if (st.phase !== 'lobby' && st.phase !== 'end') return; if (st.players.filter(on).length < 2) return;
       if (LENGTHS[len]) st.len = len; st.players = st.players.filter(on); for (const p of st.players) p.score = 0;
-      st.plan = [...shuffle(others).slice(0, LENGTHS[st.len] - 1), 'pillow']; st.round = 0; st.stats = {}; intro();
+      st.plan = [...lineup(LENGTHS[st.len] - 1), 'pillow']; st.round = 0; st.stats = {}; intro();
     }
     function intro() { st.phase = 'intro'; st.res = null; st.g = { id: st.plan[st.round], who: (st.players.filter(on).length > 1 ? st.players.filter(on) : st.players).map(p => p.id), ready: [] }; st.until = now + 14000; rt = null; priv = {}; mark(); }
     function lobby() { st.phase = 'lobby'; st.g = null; st.res = null; st.round = 0; st.plan = []; st.until = 0; for (const p of st.players) p.score = 0; mark(); }
     function play() {
-      const g = st.g; st.phase = 'play'; g.ready = []; g.seed = Math.floor(rnd() * 2 ** 31); g.t0 = now + 600; priv = { bot: {} }; rt = null; RULES[g.id].init(g); mark();
+      const g = st.g; st.phase = 'play'; st.seen[g.id] = (st.seen[g.id] || 0) + 1; g.ready = []; g.seed = Math.floor(rnd() * 2 ** 31); g.t0 = now + 600; priv = { bot: {} }; rt = null; RULES[g.id].init(g); mark();
     }
     /* groups：名次由前到後，同一組是並列 */
     function finish(groups, extra = {}) {
@@ -300,16 +349,44 @@ const Engine = (() => {
     }
     function next() { if (st.round < st.plan.length - 1) { st.round++; intro(); } else { st.phase = 'end'; st.g = null; st.until = 0; st.res = { awards: awards() }; mark(); } }
     function awards() {
-      const A = [['hit', '枕頭機關槍', n => `丟中 ${n} 次`], ['hurt', '人體抱枕', n => `被砸了 ${n} 下`], ['block', '棉被堡壘', n => `擋掉 ${n} 顆枕頭`], ['caught', '媽媽的最愛', n => `被抓到 ${n} 次`], ['beat', '節奏之神', n => `${n} 次剛剛好`], ['fool', '手比腦快', n => `按錯 ${n} 次`], ['clash', '冤家路窄', n => `枕頭相撞 ${n} 次`], ['same', '心電感應', n => `和大家想的一樣 ${n} 次`]];
+      const A = [['hit', '枕頭機關槍', n => `丟中 ${n} 次`], ['hurt', '人體抱枕', n => `被砸了 ${n} 下`], ['block', '棉被堡壘', n => `擋掉 ${n} 顆枕頭`], ['caught', '媽媽的最愛', n => `被抓到 ${n} 次`], ['beat', '節奏之神', n => `${n} 次剛剛好`], ['fool', '手比腦快', n => `按錯 ${n} 次`], ['clash', '冤家路窄', n => `枕頭相撞 ${n} 次`], ['same', '心電感應', n => `和大家想的一樣 ${n} 次`], ['eye', '半夜偵探', n => `看穿 ${n} 題`]];
       const got = new Set(), out = [];
-      for (const [k, name, say] of shuffle(A)) { let best = null, n = k === 'hit' || k === 'hurt' || k === 'beat' ? 2 : 1; for (const p of shuffle(st.players)) { const v = st.stats[p.id]?.[k] || 0; if (v > n && !got.has(p.id) || v === n && !best && !got.has(p.id)) { best = p; n = v; } } if (best) { got.add(best.id); out.push({ id: best.id, name, say: say(n) }); } if (out.length > 4) break; }
+      for (const [k, name, say] of shuffle(A)) { let best = null, n = k === 'hit' || k === 'hurt' || k === 'beat' || k === 'eye' ? 2 : 1; for (const p of shuffle(st.players)) { const v = st.stats[p.id]?.[k] || 0; if (v > n && !got.has(p.id) || v === n && !best && !got.has(p.id)) { best = p; n = v; } } if (best) { got.add(best.id); out.push({ id: best.id, name, say: say(n) }); } if (out.length > 4) break; }
       return out;
     }
     const alive = g => g.who.filter(id => g.hp[id] > 0), live = g => g.who.filter(id => on(P(id)));
     /* 電腦玩家：每個決定先抽一個思考時間，時間到才做 */
     const botDo = (key, a, b, fn) => { const x = priv.bot[key] ||= { at: now + a + rnd() * (b - a) }; if (!x.done && now >= x.at) { x.done = true; fn(); } };
 
+    /* 看完再答的共用流程：看 → 答 → 公布，三輪。答了就不能改，速度用自己手機上的時間算才公平 */
+    const quiz = id => ({
+      init(g) { g.i = -1; g.sum = Object.fromEntries(g.who.map(x => [x, 0])); this.ask(g); },
+      ask(g) { g.i++; g.step = 'watch'; g.t0 = now + 1100; g.ready = []; g.ans = g.got = g.first = null; const p = PLANS[id](g.seed, g.i); st.until = g.t0 + p.end; priv = { bot: {}, ans: {}, ms: {}, p }; mark(); },
+      act(g, x, v) {
+        const p = priv.p; if (g.step !== 'ask' || g.ready.includes(x)) return; let done = true;
+        if (id === 'snore') { if (!Array.isArray(v.s) || !v.s.length || v.s.length > p.seq.length) return; let a = 0; while (a < v.s.length && v.s[a] === p.seq[a]) a++; priv.ans[x] = a; done = a < v.s.length || a === p.seq.length; }
+        else { if (!Number.isInteger(v.o) || v.o < 0 || v.o >= p.n) return; priv.ans[x] = v.o; priv.ms[x] = Number.isFinite(v.ms) ? Math.max(150, Math.min(20000, Math.round(v.ms))) : 20000; }
+        if (done) { g.ready.push(x); priv.last = now; mark(); }
+      },
+      bot(g, x) {
+        const p = priv.p, ok = rnd() < (id === 'snore' ? [.75, .45, .2] : [.8, .62, .48])[g.i]; if (id !== 'snore') return this.act(g, x, { o: ok ? p.right : Math.floor(rnd() * p.n), ms: now - priv.at });
+        if (ok) return this.act(g, x, { s: p.seq }); const k = 1 + Math.floor(rnd() * (p.seq.length - 1)); this.act(g, x, { s: [...p.seq.slice(0, k), (p.seq[k] + 1) % 4] });
+      },
+      tick(g) {
+        const p = priv.p;
+        if (g.step === 'watch') { if (now >= st.until) { g.step = 'ask'; priv.at = now; st.until = now + (id === 'snore' ? 6000 + p.seq.length * 1000 : 10000); mark(); } return; }
+        if (g.step === 'ask') {
+          for (const x of g.who) if (P(x)?.bot) botDo(x, id === 'snore' ? 2500 : 1500, id === 'snore' ? 6500 : 5000, () => this.bot(g, x));
+          if (now < st.until && !(live(g).every(x => g.ready.includes(x)) && now - priv.last > 700)) return;
+          g.step = 'tell'; g.ans = priv.ans; g.got = {}; const hit = id === 'snore' ? [] : g.who.filter(x => priv.ans[x] === p.right).sort((a, b) => priv.ms[a] - priv.ms[b]); g.first = hit[0] || null;
+          for (const x of g.who) { const n = id === 'snore' ? priv.ans[x] || 0 : hit.includes(x) ? x === g.first ? 3 : 2 : 0; g.got[x] = n; g.sum[x] += n; if (id === 'snore' ? n === p.seq.length : n) stat(x, 'eye'); }
+          st.until = now + 4600; return mark();
+        }
+        if (now >= st.until) { if (g.i < 2) return this.ask(g); const by = {}; for (const x of g.who) (by[g.sum[x]] ||= []).push(x); finish(Object.keys(by).sort((a, b) => b - a).map(k => by[k]), { sum: g.sum }); }
+      },
+    });
     const RULES = {
+      cups: quiz('cups'), gone: quiz('gone'), window: quiz('window'), peek: quiz('peek'), snore: quiz('snore'),
       pillow: {
         init(g) { const h = g.who.length <= 4 ? 4 : 3; g.max = h; g.hp = {}; g.big = {}; g.hid = {}; g.itch = null; g.out = []; for (const id of g.who) g.hp[id] = h; g.turn = 0; this.ask(g); },
         ask(g) { g.turn++; g.step = 'pick'; g.ready = []; g.log = null; g.dawn = g.turn >= 8; st.until = now + (g.turn === 1 ? 17000 : 13000); priv = { bot: {}, act: {}, bite: {}, at: now }; mark(); },
@@ -375,7 +452,7 @@ const Engine = (() => {
         act(g, id, v) { if (g.step === 'ask' && Number.isInteger(v.n) && v.n > 0 && v.n < 40) { priv.ans[id] = v.n; priv.last = now; if (!g.ready.includes(id)) { g.ready.push(id); mark(); } } },
         tick(g) {
           if (g.step === 'watch') { if (now >= st.until) { g.step = 'ask'; st.until = now + 12000; mark(); } return; }
-          if (g.step === 'ask') { for (const id of g.who) if (P(id)?.bot) botDo(id, 1200, 5000, () => this.act(g, id, { n: Math.max(1, priv.n + pick([0, 0, 0, -1, 1, 1, -2, 2, 3])) })); if (now >= st.until || (live(g).every(id => priv.ans[id]) && now - priv.last > 1100)) { g.step = 'tell'; g.n = priv.n; g.ans = priv.ans; for (const id of g.who) if (priv.ans[id] === priv.n) stat(id, 'count'); st.until = now + 4200; mark(); } return; }
+          if (g.step === 'ask') { for (const id of g.who) if (P(id)?.bot) botDo(id, 1200, 5000, () => this.act(g, id, { n: Math.max(1, priv.n + pick([0, 0, 0, -1, 1, 1, -2, 2, 3])) })); if (now >= st.until || (live(g).every(id => priv.ans[id]) && now - priv.last > 1100)) { g.step = 'tell'; g.n = priv.n; g.ans = priv.ans; for (const id of g.who) if (priv.ans[id] === priv.n) stat(id, 'eye'); st.until = now + 4200; mark(); } return; }
           if (now >= st.until) { const by = {}; for (const id of g.who) (by[g.ans[id] ? Math.abs(g.ans[id] - g.n) : 99] ||= []).push(id); finish(Object.keys(by).sort((a, b) => a - b).map(k => by[k])); }
         },
       },
@@ -432,7 +509,7 @@ const Engine = (() => {
   }
   /* 偷布丁的速度：每毫秒走多少，按越久越快 */
   const speed = ms => (.000062 + Math.min(1, ms / 1500) * .000058);
-  return { create, GAMES, MAX, LENGTHS, QUESTIONS, puddingPlan, sheepPlan, alarmPlan, beatAt, BEATS, speed, cleanName, seeded };
+  return { create, GAMES, MAX, LENGTHS, QUESTIONS, ITEMS, PLANS, EYES, HANDS, puddingPlan, sheepPlan, alarmPlan, beatAt, BEATS, speed, cleanName, seeded };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
 
@@ -484,7 +561,7 @@ const Art = (() => {
 ${BACK[i](c, d, p, q)}<path d="${TORSO}" fill="${c}"/><g clip-path="url(#${u})"><path d="M0 80Q60 68 120 80V130H0z" fill="${p}"/><g clip-path="url(#${u})"><g transform="translate(0 2)">${PAT[i % 3](q)}</g></g><path d="M46 73l14 13 14-13" fill="none" stroke="${q}" stroke-width="5" stroke-linejoin="round"/><path d="M104 20Q112 120 20 124H130V10z" fill="#3a0a10" opacity=".13"/><path d="M26 60Q28 28 54 22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".3"/></g>
 ${i === 3 ? '<circle cx="38" cy="23" r="10" fill="#fff"/><circle cx="82" cy="23" r="10" fill="#fff"/>' : ''}
 <g class="open"><ellipse cx="${eye[0]}" cy="${eye[2]}" rx="5.5" ry="7"/><ellipse cx="${eye[1]}" cy="${eye[2]}" rx="5.5" ry="7"/><circle cx="${eye[0] - 1.8}" cy="${eye[2] - 2.6}" r="2.1" fill="#fff"/><circle cx="${eye[1] - 1.8}" cy="${eye[2] - 2.6}" r="2.1" fill="#fff"/></g>
-<g class="hurt"><path d="M${eye[0] - 6} ${eye[2] - 6}l11 6-11 6M${eye[1] + 6} ${eye[2] - 6}l-11 6 11 6"/></g>
+${i === 3 ? '<g class="lids"><circle cx="38" cy="23" r="11" fill="#86c440"/><circle cx="82" cy="23" r="11" fill="#86c440"/><path d="M30 24q8 7 16 0M74 24q8 7 16 0" fill="none" stroke="#3c6a1a" stroke-width="3.5" stroke-linecap="round"/></g>' : ''}<g class="hurt"><path d="M${eye[0] - 6} ${eye[2] - 6}l11 6-11 6M${eye[1] + 6} ${eye[2] - 6}l-11 6 11 6"/></g>
 <g class="happy"><path d="M${eye[0] - 7} ${eye[2] + 3}q7-10 14 0M${eye[1] - 7} ${eye[2] + 3}q7-10 14 0"/></g>
 ${FACE[i]()}<g fill="#ff5c5c" opacity=".38"><ellipse cx="30" cy="67" rx="6.5" ry="4"/><ellipse cx="90" cy="67" rx="6.5" ry="4"/></g>
 <g class="mask"><path d="M17 33Q60 20 103 33" fill="none" stroke="#5a1220" stroke-width="4"/><path d="M28 24Q60 14 92 24 98 36 88 42 72 46 60 38 48 46 32 42 22 36 28 24z" fill="#5a1220"/><path d="M36 33q7 5 14 0M70 33q7 5 14 0" fill="none" stroke="#ffd9c2" stroke-width="2.8" stroke-linecap="round"/></g>
@@ -507,6 +584,14 @@ ${FACE[i]()}<g fill="#ff5c5c" opacity=".38"><ellipse cx="30" cy="67" rx="6.5" ry
     cat: S('0 0 120 130', '<path d="M22 60 24 14 48 30h24L96 14l2 46q4 44-38 46T22 60z" fill="#5b5270"/><path d="M98 60q4 44-38 46-20-1-30-14 50 4 60-66l6-12z" fill="#3e3650"/><circle cx="44" cy="58" r="8" fill="#ffd34e"/><circle cx="76" cy="58" r="8" fill="#ffd34e"/><path d="M44 52v12M76 52v12" stroke="#241a3a" stroke-width="4"/><path d="M50 80q10 20 20 0z" fill="#ff8fa9"/><path d="M56 70h8l-4 5z" fill="#ff8fa9"/>'),
     micro: S('0 0 120 130', '<rect x="6" y="30" width="108" height="74" rx="10" fill="#fff2dc"/><path d="M114 40v54q0 10-10 10H16Q96 100 104 30q10 0 10 10z" fill="#e0bf98"/><rect x="16" y="42" width="62" height="50" rx="6" fill="#ff9d3f"/><path d="M30 78h34q-2-16-17-16T30 78z" fill="#fff7e8"/><circle cx="96" cy="54" r="7" fill="#5a1220"/><circle cx="96" cy="78" r="7" fill="#5a1220"/>'),
     pudding: S('0 0 100 80', '<ellipse cx="50" cy="70" rx="44" ry="8" fill="#fff7e8"/><path d="M26 22h48l12 44q-36 12-72 0z" fill="#ffd34e"/><path d="M74 22l12 44q-18 6-36 6 24-14 20-50z" fill="#eaae22"/><path d="M26 22q24-10 48 0l4 14q-6 8-10 0-6 10-12 1-6 8-12 0-7 8-12 0-6 6-10-1z" fill="#7c2f12"/>'),
+    book: S('0 0 100 100', '<path d="M14 18q18-8 36 2 18-10 36-2v62q-18-8-36 2-18-10-36-2z" fill="#2f4ed8"/><path d="M18 14q16-6 32 4v58q-16-10-32-4z" fill="#fff7e8"/><path d="M82 14q-16-6-32 4v58q16-10 32-4z" fill="#f0d3b2"/><path d="M25 28q9-2 18 2M25 40q9-2 18 2M25 52q9-2 18 2M75 28q-9-2-18 2M75 40q-9-2-18 2" stroke="#b98b62" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M66 12v26l6-5 6 5V11z" fill="#e2472c"/>'),
+    sock: S('0 0 100 100', '<path d="M34 10h32v40q0 6 6 10l12 8q10 8 2 18-6 6-16 2L40 72q-8-4-7-14z" fill="#35b8a6"/><path d="M58 10h8v40q0 6 6 10l12 8q10 8 2 18-6 6-16 2 12-6 2-16Q56 60 58 44z" fill="#1f9080"/><path d="M31 8h38v13H31z" fill="#fff7e8"/><path d="M34 32h32M34 44h32" stroke="#ffd34e" stroke-width="6"/>'),
+    lamp: S('0 0 100 100', '<path d="M50 52v30" stroke="#7c1420" stroke-width="8"/><ellipse cx="50" cy="86" rx="24" ry="8" fill="#7c1420"/><path d="M32 12h36l16 42q-34 12-68 0z" fill="#ffd34e"/><path d="M68 12l16 42q-14 5-30 6 18-20 6-48z" fill="#eaae22"/>'),
+    milk: S('0 0 100 100', '<path d="M28 34 40 14h24l10 20v54H28z" fill="#fff7e8"/><path d="M64 14l10 20v54H60V34z" fill="#dfc3a2"/><path d="M28 34h32v6H28z" fill="#8fd0f5"/><rect x="38" y="6" width="26" height="10" rx="2" fill="#2f4ed8"/><path d="M28 58q8-8 16 0t16 0v30H28z" fill="#8fd0f5"/>'),
+    slipper: S('0 0 100 100', '<path d="M8 66q0-10 14-10h50q22 0 22 14t-22 14H22Q8 84 8 72z" fill="#b4557a"/><path d="M40 58q2-26 26-26 28 0 28 36 0 6-10 6H44q-6-4-4-16z" fill="#ff8fa9"/><path d="M80 36q14 10 14 32 0 6-10 6H64q22-10 16-38z" fill="#e4708d"/><circle cx="62" cy="44" r="9" fill="#fff7e8"/>'),
+    cactus: S('0 0 100 100', '<path d="M40 70V26q0-14 11-14t11 14v44z" fill="#5fae4b"/><path d="M56 13q6 3 6 13v44h-8q6-30 2-57z" fill="#3f8a36"/><path d="M40 52H30q-8 0-8-8v-8M62 44h8q8 0 8-8v-6" stroke="#5fae4b" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M28 64h46l-6 28H34z" fill="#e2472c"/><path d="M60 64h14l-6 28H56z" fill="#b92a1b"/><circle cx="51" cy="12" r="7" fill="#ff8fa9"/>'),
+    brush: S('0 0 100 100', '<path d="M18 88 66 34" stroke="#a678e0" stroke-width="13" stroke-linecap="round"/><path d="M66 34 82 16" stroke="#8152bf" stroke-width="13" stroke-linecap="round"/><path d="M50 28 72 4l12 10-24 25z" fill="#fff7e8"/><path d="M54 20q-6-10 6-12 2-10 14-6l2 2-20 22z" fill="#8fd0f5"/>'),
+    umbrella: S('0 0 100 100', '<path d="M50 14v64q0 12-11 12t-10-10" stroke="#5a1220" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 54Q8 14 50 12q42 2 44 42-8-10-15 0-7-10-14 0-8-10-15 0-7-10-15 0-7-10-14 0-7-10-15 0z" fill="#ff9d3f"/><path d="M50 12q42 2 44 42-8-10-15 0-7-10-14 0 2-28-15-42z" fill="#dd7424"/>'),
     mosquito: S('0 0 60 50', '<path d="M30 24Q10 2 6 12T30 26M32 24Q52 2 54 12T32 26" fill="#fff" opacity=".8"/><ellipse cx="31" cy="30" rx="6" ry="11" fill="#2a1420"/><circle cx="31" cy="17" r="5" fill="#2a1420"/><path d="M31 13l-2-10M25 32l-12 10M37 32l12 10M26 38l-6 10M36 38l6 10" stroke="#2a1420" stroke-width="2"/>'),
     crown: S('0 0 80 56', '<path d="M6 50 2 12 22 28 40 2 58 28 78 12 74 50z" fill="#ffd34e"/><path d="M74 50 78 12 58 28 52 19Q56 40 30 50z" fill="#e6a51f"/><circle cx="40" cy="38" r="5" fill="#e2472c"/><circle cx="20" cy="40" r="4" fill="#2f4ed8"/><circle cx="60" cy="40" r="4" fill="#2f4ed8"/>'),
     mom: S('0 0 120 200', '<path d="M22 200Q16 104 44 84h32q28 20 22 116z" fill="#3a0a18"/><circle cx="60" cy="58" r="32" fill="#3a0a18"/><circle cx="34" cy="34" r="12" fill="#3a0a18"/><circle cx="50" cy="22" r="13" fill="#3a0a18"/><circle cx="71" cy="22" r="13" fill="#3a0a18"/><circle cx="87" cy="34" r="12" fill="#3a0a18"/><path d="M34 100Q6 122 34 146M86 100q28 22 0 46" stroke="#3a0a18" stroke-width="12" fill="none"/><path d="M42 54l12 4M78 54l-12 4" stroke="#ffd34e" stroke-width="5" stroke-linecap="round"/>'),
@@ -528,6 +613,7 @@ const Sound = (() => {
   function wake() { if (!on || !A) return; session(); if (!ac) { ac = new A(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); mus = ac.createGain(); mus.gain.value = .5; mus.connect(out); } if (ac.state !== 'running') ac.resume().catch(() => {}); if (!timer) { next = ac.currentTime + .1; timer = setInterval(music, 120); } }
   function tone(f, t, d, v, type = 'sine', to = f, dst = out) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to !== f) o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(dst); o.start(t); o.stop(t + d + .02); }
   let nz = null; function noise(t, d, v, f, to = f, type = 'lowpass') { if (!nz) { nz = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const b = nz.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; } const s = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nz; s.loop = true; q.type = type; q.frequency.setValueAtTime(f, t); q.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(q).connect(g).connect(out); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
+  const snore = (t, f) => { tone(f, t, .3, .26, 'triangle', f * 1.18); noise(t, .26, .1, f * 4, f * 2, 'bandpass'); };
   const FX = {
     tap: t => tone(620, t, .07, .12, 'triangle', 820), pop: t => tone(380, t, .12, .2, 'sine', 900), no: t => tone(220, t, .18, .14, 'square', 140),
     whoosh: t => noise(t, .28, .16, 500, 2400, 'bandpass'), hit: t => { noise(t, .2, .55, 900, 160); tone(150, t, .16, .4, 'sine', 60); }, big: t => { noise(t, .34, .8, 700, 90); tone(105, t, .3, .6, 'sine', 38); }, block: t => { noise(t, .12, .3, 400, 200); tone(300, t, .1, .15, 'triangle', 240); }, clash: t => { noise(t, .16, .5, 1800, 300); tone(520, t, .2, .15, 'triangle', 260); },
@@ -535,6 +621,7 @@ const Sound = (() => {
     step: t => { tone(95, t, .1, .5, 'sine', 55); noise(t, .06, .2, 300); }, door: t => { tone(240, t, .3, .1, 'sawtooth', 130); noise(t, .3, .14, 1200, 400, 'bandpass'); }, caught: t => { tone(700, t, .4, .2, 'square', 180); }, tick: t => tone(1200, t, .04, .1, 'square'),
     baa: t => { const o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = 330 + Math.random() * 90; l.frequency.value = 11; lg.gain.value = 24; l.connect(lg).connect(o.frequency); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.05, t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + .34); o.connect(g).connect(out); o.start(t); l.start(t); o.stop(t + .36); l.stop(t + .36); },
     beat: t => tone(392, t, .1, .16, 'triangle', 300), good: t => { tone(880, t, .12, .2, 'triangle'); tone(1319, t + .05, .16, .14, 'triangle'); }, meh: t => tone(440, t, .1, .12, 'triangle'),
+    snore0: t => snore(t, 196), snore1: t => snore(t, 262), snore2: t => snore(t, 349), snore3: t => snore(t, 466), slide: t => noise(t, .14, .07, 700, 1500, 'bandpass'), light: t => { tone(1500, t, .03, .12, 'square', 700); },
     clock: t => { for (let i = 0; i < 16; i++) tone(i % 2 ? 1760 : 2093, t + i * .055, .06, .16, 'square'); }, phone: t => [880, 1108, 1318].forEach((f, i) => tone(f, t + i * .1, .22, .16, 'sine')), dingdong: t => { tone(659, t, .5, .22); tone(523, t + .3, .7, .22); }, meow: t => { tone(520, t, .22, .18, 'sawtooth', 860); tone(860, t + .2, .3, .14, 'sawtooth', 420); }, micro: t => [0, .32, .64].forEach(x => tone(1960, t + x, .18, .14, 'square')),
   };
   const N = [0, 4, 7, 12, 7, 4, 2, 7, 11, 14, 11, 7, -3, 4, 9, 12, 9, 4, 5, 9, 12, 17, 12, 9], B = [0, 0, -5, -5, -3, -3, 5, 5];
@@ -3096,7 +3183,7 @@ function draw() {
 }
 function enter() {
   const p = st.phase, g = st.g; const s = p === 'play' ? { pudding: 'hall', sheep: 'field' }[g.id] || 'bed' : p === 'end' ? 'morning' : 'bed'; scene(s); app.style.setProperty('--bedtop', p === 'lobby' ? '16%' : '12%');
-  Sound.mood(p === 'play' ? ['pudding', 'sheep', 'alarm', 'tug'].includes(g.id) ? 'tense' : 'game' : p === 'end' ? 'end' : 'home');
+  Sound.mood(p === 'play' ? ['pudding', 'sheep', 'alarm', 'tug', 'snore', 'peek'].includes(g.id) ? 'tense' : 'game' : p === 'end' ? 'end' : 'home');
   if (p === 'play') { mode = MODES[g.id]?.() || null; Sound.play('go'); }
   if (p === 'result') { const top = Object.keys(st.res.rank).filter(id => st.res.rank[id] === 1); setTimeout(() => { if (st?.phase === 'result') top.forEach(id => { const [x, y] = mid(id); feathers(x, y, 20, 1.3, ['#ffd34e', '#fff', '#ff8fa9']); }); }, 650); Sound.play(top.includes(me.id) ? 'win' : 'go', .15); if (top.includes(me.id)) buzz([40, 50, 80]); }
   if (p === 'end') { Sound.play('win', .2); for (let i = 0; i < 7; i++) setTimeout(() => st?.phase === 'end' && feathers(Math.random() * W, H * .2, 16, 1.4, ['#ffd34e', '#fff', '#ff8fa9', '#8fd0f5']), i * 420); }
@@ -3105,7 +3192,7 @@ const order = () => [...st.players].sort((a, b) => b.score - a.score);
 const wait = () => { const b = P(st.boss); return b && b.on ? b.name : P(st.host)?.name || '房主'; };
 const SHOW = {
   lobby() {
-    const n = st.players.length, bots = st.players.filter(p => p.bot).length, lead = room.lead(), len = [['short', '三局'], ['full', '整晚六局'], ['pillow', '只打枕頭']];
+    const n = st.players.length, bots = st.players.filter(p => p.bot).length, lead = room.lead(), len = [['short', '三局'], ['full', '六局'], ['all', '全部玩'], ['pillow', '只打枕頭']];
     const head = room.solo ? '<h2>跟電腦玩</h2>' : `<div class="code"><strong><small>房號</small>${esc(room.code)}</strong><button type="button" class="ic" data-act="qr" aria-label="顯示 QR 碼" style="background:var(--well)">${I.qr}</button>${btn('share', I.share + '找朋友')}</div>`;
     const ctl = lead ? `<div class="step"><span>電腦玩家</span><span><button type="button" class="ic" id="botless" data-act="botless" aria-label="少一個電腦玩家" ${bots ? '' : 'disabled'}><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><output>${bots}</output><button type="button" class="ic" id="botmore" data-act="bot" aria-label="多一個電腦玩家" ${n < 10 ? '' : 'disabled'}>${I.plus}</button></span></div>${kit.seg('玩多久', len, st.len = lenPick || st.len)}${n < 2 ? '<p>再來一個人，或加個電腦玩家就能開始</p>' : btn('start', `開始，${n} 個人`, 'main', 'id="go"')}` : `<div class="min" style="min-height:120px"><h2>等${esc(wait())}按開始</h2><p class="dim">${n} 個人在床上。點別人可以丟枕頭</p></div>${says()}`;
     setPane(['lobby', n, bots, lead, wait(), room.code].join(), head + ctl);
@@ -3199,6 +3286,94 @@ MODES.sheep = () => {
     frame() { const g = st.g; if (g.step !== 'watch') return; const t = now() - g.t0; p.l.forEach((a, i) => { const q = (t - a.t) / 1750; if (q < 0 || q > 1) { if (J[i]) { J[i].remove(); J[i] = 0; } return; } const w = Math.min(120, W * .23) * (.86 + a.s * .22); if (J[i] === null) { const e = document.createElement('span'); e.className = 'jump' + (a.back ? ' back' : ''); e.style.setProperty('--w', w + 'px'); e.innerHTML = Art.thing[a.k]; props.append(e); J[i] = e; Sound.play(a.k === 'sheep' ? 'baa' : 'pop'); } if (!J[i]) return; const z = Math.max(0, 1 - ((q - .5) / .24) ** 2), x = (a.back ? 1 - q : q) * (W + w * 2) - w * 1.5, y = groundY() - w * .8 - z * (74 + a.h * 34) - Math.abs(Math.sin(q * 18)) * 7 * (z ? 0 : 1); J[i].style.transform = `translate(${x}px,${y}px) rotate(${z ? (a.back ? -1 : 1) * (q - .5) * 70 : 0}deg)`; }); },
   };
 };
+/* 看完再答的五個遊戲共用的框架：上面演、下面一排是玩家。畫面完全由時間算出來，重新整理也接得上 */
+const zoneOf = () => { const n = st.g.who.length, two = W / n < 56 && n > 5, s = Math.min(62, H * .135), y = H * .99 - 26, t = Math.max(6, sheetTop() - 22), w = Math.min(W, 860); return { s, y, x: (W - w) / 2, w, t, h: Math.max(60, y - s * 1.09 - (two ? s * 1.06 + 20 : 0) - (n > 5 ? 14 : 36) - t) }; };
+/* n 個東西排進區域裡，挑格子最大的排法 */
+const grid = (z, n, ratio = 1) => { let best = null; for (let c = 1; c <= n; c++) { const rows = Math.ceil(n / c), s = Math.min(z.w / c, z.h / rows / ratio); if (!best || s > best.s + .5) best = { s, c, rows }; } const { s, c, rows } = best, cw = Math.min(z.w / c, s * 1.35), ch = Math.min(z.h / rows, s * ratio * 1.2); return { s, at: i => { const r = Math.floor(i / c), k = r === rows - 1 ? n - r * c : c; return [z.x + z.w / 2 + (i % c - (k - 1) / 2) * cw, z.t + z.h / 2 + (r - (rows - 1) / 2) * ch]; } }; };
+const ob = (html, cls = '', box = props) => { const e = document.createElement('span'); e.className = 'ob ' + cls; e.innerHTML = html; box.append(e); return e; };
+const put = (e, x, y, w, more = '') => { e.style.width = w + 'px'; e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) ${more}`; }, ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+const animal = i => Art.KIDS[i][0], item = i => Engine.ITEMS[i];
+const pics = l => `<div class="pics" style="--n:${l.length > 5 ? 4 : l.length}">${l.map((h, o) => `<button type="button" class="pic" data-act="o" data-o="${o}" aria-pressed="false">${h}</button>`).join('')}</div>`;
+function quiz(id, make) {
+  MODES[id] = () => {
+    let i = -1, step = '', p = null, v = null, since = 0, picked = -1, seq = [], z = zoneOf();
+    const lay = () => { z = zoneOf(); app.classList.toggle('low', st.g.who.length > 5); line(st.g.who, z.y, z.s); v?.lay(z); };
+    const mark = () => pane.querySelectorAll('[data-o]').forEach(b => { b.disabled = picked >= 0; b.setAttribute('aria-pressed', +b.dataset.o === picked && id !== 'snore'); });
+    return {
+      lay,
+      pick(o) {
+        if (step !== 'ask' || picked >= 0) return;
+        if (id !== 'snore') { picked = o; mark(); Sound.play('ready'); buzz(12); return room.act({ g: id, o, ms: Math.round(performance.now() - since) }); }
+        seq.push(o); const k = seq.length - 1, ok = p.seq[k] === o; v.hit(o); if (ok) Sound.play('snore' + o); else { Sound.play('no'); buzz([50, 40, 50]); flash(me.id, 'ouch', 480); } if (!ok || seq.length === p.seq.length) { picked = o; mark(); if (ok) setTimeout(() => Sound.play('good'), 260); }
+        const d = $('#dots'); if (d) d.children[k].className = ok ? 'y' : 'n'; room.act({ g: id, s: seq });
+      },
+      draw(g) {
+        if (g.i !== i) { i = g.i; step = ''; picked = -1; seq = []; clearProps(); p = Engine.PLANS[id](g.seed, i); v = make(p); kids.forEach((k, x) => { setPose(x, ''); deco(x, 'bub', ''); }); lay(); }
+        const inn = g.who.includes(me.id), round = `第 ${i + 1} 輪，共 3 輪`; g.who.forEach(x => setTag(x, g.step === 'ask' && g.ready.includes(x) ? I.check : ''));
+        if (step === g.step) return; step = g.step; since = performance.now(); if (step === 'watch') { if (inn) setPane('qw' + i, `<div class="min"><h2>${v.watch}</h2><p class="dim">${round}</p></div>`); return; }
+        if (step === 'ask') { if (inn && setPane('qa' + i, `<div class="min"><h2>${v.ask}</h2>${id === 'snore' ? `<div id="dots" aria-hidden="true">${'<i></i>'.repeat(p.seq.length)}</div>` : ''}${timeBar}${pics(v.opts)}</div>`)) { total = st.until - now(); if (g.ready.includes(me.id)) { picked = 99; mark(); } } return; }
+        for (const x of g.who) { const a = g.ans[x], win = id === 'snore' ? a === p.seq.length : a === p.right; setPose(x, win ? 'joy' : ''); say(x, id === 'snore' ? `${a | 0} 個` : a === undefined ? '睡著了' : v.name(a), 4300); }
+        const n = g.got[me.id] | 0, a = g.ans[me.id], t = id === 'snore' ? n === p.seq.length ? '順序全對' : `你記對 ${n} 個，共 ${p.seq.length} 個` : n === 3 ? '你最快答對，拿 3 分' : n ? `你答對了，拿 2 分` : a === undefined ? '你來不及選' : `你選了${id === 'cups' ? ' ' : ''}${v.name(a)}`;
+        if (inn) { setPane('qt' + i, `<div class="min"><h2>${id === 'snore' ? t : v.tell}</h2><p>${id === 'snore' ? '' : t + '，'}目前 ${g.sum[me.id] | 0} 分</p><p class="dim">${round}</p></div>`); Sound.play(n ? n === 3 || id === 'snore' && n === p.seq.length ? 'win' : 'good' : 'pop'); }
+      },
+      frame() { if (v && step) v.frame(step === 'watch' ? now() - st.g.t0 : 1e9, step, performance.now() - since, z); }, leave() { app.classList.remove('low'); },
+    };
+  };
+}
+/* 布丁在哪 */
+quiz('cups', p => {
+  const pud = ob(Art.thing.pudding), L = Array.from({ length: p.n }, () => ob(Art.pillow(true) + '<b></b>', 'cup')); let j0 = -1;
+  return {
+    watch: '盯緊有布丁的枕頭', ask: '布丁在幾號底下', opts: L.map((_, i) => `<b>${i + 1}</b>`), tell: `布丁在 ${p.right + 1} 號`, name: a => `${a + 1} 號`, lay() {},
+    frame(t, step, tt, z) {
+      const gap = Math.min(z.w / p.n, 190), w = Math.min(gap * .9, z.h * .62), cy = z.t + z.h * .6, X = i => z.x + z.w / 2 + (i - (p.n - 1) / 2) * gap, pos = L.map((_, i) => i), at = L.map((_, i) => [X(i), cy]);
+      const j = Math.min(p.swaps.length, Math.floor((t - p.t0) / p.d)); for (let k = 0; k < j; k++) { const [a, b] = p.swaps[k]; [pos[a], pos[b]] = [pos[b], pos[a]]; }
+      for (let i = 0; i < p.n; i++) at[pos[i]] = [X(i), cy, 1]; if (t >= p.t0 && j < p.swaps.length) { const [a, b] = p.swaps[Math.max(0, j)], k = ease((t - p.t0 - j * p.d) / p.d), up = Math.min(z.h * .24, 18 + Math.abs(a - b) * gap * .3) * Math.sin(k * Math.PI), dx = (X(b) - X(a)) * k; at[pos[a]] = [X(a) + dx, cy - up, 0]; at[pos[b]] = [X(b) - dx, cy + up * .8, 2]; if (j !== j0) { j0 = j; Sound.play('slide'); } }
+      const lift = step === 'tell' ? ease(tt / 350) : step === 'watch' ? 1 - ease((t - 1500) / 450) : 0; L.forEach((e, i) => { const me = i === p.from, l = lift * (me || step === 'watch' ? 1 : 0), o = pos.indexOf(i) + 1; put(e, at[i][0], at[i][1] - l * w * .62, w, l ? `rotate(${-9 * l}deg)` : ''); e.style.zIndex = 5 + (at[i][2] ?? 1); const b = e.lastChild, s = step === 'watch' ? '' : String(o); if (b.textContent !== s) b.textContent = s; });
+      const show = step === 'tell' || t < 2200; pud.style.visibility = show ? '' : 'hidden'; put(pud, step === 'tell' ? X(p.right) : X(p.from), cy + w * .05, w * .56);
+    },
+  };
+});
+/* 少了什麼 */
+quiz('gone', p => {
+  const E = new Map(p.before.map(k => [k, ob(Art.thing[item(k)[0]])])), dark = document.createElement('div'); dark.className = 'dark'; props.append(dark); let off = false, g = null;
+  return {
+    watch: '記住床上的東西', ask: '少了什麼', opts: p.opts.map(k => `${Art.thing[item(k)[0]]}<span>${item(k)[1]}</span>`), tell: `少了${item(p.gone)[1]}`, name: a => item(p.opts[a])[1], lay() { g = null; },
+    frame(t, step, tt, z) {
+      const swap = t > p.show + 500, d = t > p.show && step === 'watch'; if (!g || g.swap !== swap) { g = grid(z, p.before.length); g.swap = swap; } if (d !== off) { off = d; dark.classList.toggle('on', d); Sound.play('light'); }
+      (swap ? p.after : p.before).forEach((k, i) => put(E.get(k), ...g.at(i), g.s * .8)); const e = E.get(p.gone); if (swap) { e.classList.toggle('ring', step === 'tell'); e.style.visibility = step === 'tell' ? '' : 'hidden'; put(e, ...g.at(p.before.length - 1), g.s * .8, `scale(${step === 'tell' ? ease(tt / 300) : 0})`); }
+    },
+  };
+});
+/* 窗外有誰 */
+quiz('window', p => {
+  const box = document.createElement('div'); box.className = 'glass'; box.innerHTML = '<i></i><i></i><i></i>'; props.append(box); const E = p.seq.map(() => null), a = animal(p.opts[p.right]), w0 = p.who < 0 ? '' : animal(p.who); let ans = null, zz = null;
+  return {
+    watch: '看清楚誰經過', ask: { none: '誰沒有經過', twice: '誰來了兩次', last: '最後一隻是誰', first: '第一隻是誰', after: `${w0}的下一隻是誰` }[p.ask], opts: p.opts.map(k => `${Art.kid(k)}<span>${animal(k)}</span>`), tell: { none: `${a}沒有經過`, twice: `${a}來了兩次`, last: `最後一隻是${a}`, first: `第一隻是${a}`, after: `${w0}的下一隻是${a}` }[p.ask], name: k => animal(p.opts[k]),
+    lay(z) { zz = z; const w = Math.min(z.w - 28, 620); box.style.cssText = `left:${z.x + (z.w - w) / 2}px;top:${z.t + 8}px;width:${w}px;height:${z.h - 22}px`; box.w = w; box.h = z.h - 22; },
+    frame(t, step, tt) {
+      const w = Math.min(120, box.h * .68), y = box.h - w * .6; if (step === 'watch') p.seq.forEach((k, i) => { const q = (t - 500 - i * p.gap) / p.dur; if (q < 0 || q > 1) { E[i]?.remove(); E[i] = null; return; } if (!E[i]) { E[i] = ob(Art.kid(k), '', box); Sound.play('step'); } put(E[i], -w * .6 + (p.back ? 1 - q : q) * (box.w + w * 1.2), y - Math.abs(Math.sin(t / 95 + i)) * w * .09, w, `rotate(${Math.sin(t / 95 + i) * 6}deg)`); });
+      else { E.forEach((e, i) => { e?.remove(); E[i] = null; }); if (step === 'tell') { ans ||= ob(Art.kid(p.opts[p.right]), 'yes', box); put(ans, box.w / 2, y + (1 - ease(tt / 300)) * w, w); } }
+    },
+  };
+});
+const sleeper = k => ob(`${Art.kid(k)}<i></i><b>Z</b>`, 'slp' + (k === 3 ? ' frog' : ''));
+/* 誰在裝睡 */
+quiz('peek', p => {
+  const L = p.opts.map(sleeper); let g = null;
+  return {
+    watch: '有一隻在裝睡', ask: '誰偷偷睜開眼睛', opts: p.opts.map(k => `${Art.kid(k)}<span>${animal(k)}</span>`), tell: `${animal(p.opts[p.right])}在裝睡`, name: a => animal(p.opts[a]), lay(z) { g = grid(z, p.n, 1.02); },
+    frame(t, step) { L.forEach((e, i) => { let r = 0; if (step === 'watch') for (const u of p.turns) if (u.i === i && t > u.t && t < u.t + 480) r = Math.sin((t - u.t) / 480 * Math.PI * 2) * 11; put(e, ...g.at(i), g.s * .84, r ? `rotate(${r}deg)` : ''); e.classList.toggle('up', i === p.right && (step === 'tell' || t >= p.at && t < p.at + p.d)); }); },
+  };
+});
+/* 打呼接龍 */
+quiz('snore', p => {
+  const L = p.opts.map(sleeper), till = [0, 0, 0, 0]; let g = null, was = -1;
+  return {
+    watch: '記住打呼的順序', ask: '照順序點一遍', opts: p.opts.map(k => `${Art.kid(k)}<span>${animal(k)}</span>`), lay(z) { g = grid(z, 4, 1.02); }, hit(o) { till[o] = performance.now() + 300; },
+    frame(t, step) { const k = Math.floor((t - 700) / p.step), on = step === 'watch' && k >= 0 && k < p.seq.length && (t - 700) % p.step < p.step * .74 ? p.seq[k] : -1; if (step === 'watch' && k !== was && p.seq[k] !== undefined) { was = k; Sound.play('snore' + p.seq[k]); } L.forEach((e, i) => { const h = i === on || till[i] > performance.now(); put(e, ...g.at(i), g.s * .8, h ? 'scale(1.16)' : ''); e.classList.toggle('loud', h); }); },
+  };
+});
 const gnd = () => st?.g?.id === 'sheep' && st.g.who.length > 5 && W < 620 ? .5 : .66, groundY = () => H * gnd() + 30, sheetTop = () => app.clientHeight * .12 + Math.min(80, Math.max(44, innerHeight * .08)) - stage.offsetTop;
 /* 搶棉被 */
 MODES.tug = () => {
